@@ -1,0 +1,3648 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=6aceb270-e4a7-485b-8368-90a852b923fe
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EagleX Tech | Digital Solutions</title>
+  <meta name="description" content="EagleX Tech · Soluciones digitales de alto impacto. Desarrollo de páginas web modernas para negocios y catálogo digital con soporte directo." />
+
+  <!-- Tipografías Google Fonts: Space Grotesk (Display Tech), Plus Jakarta Sans / Inter (UI) y JetBrains Mono (Detalles Técnicos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuración de tokens visuales cyber-tech vibrantes -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            voidBg: '#04060d',
+            deepSurface: '#0a0f1e',
+            panelCard: '#0e1529',
+            neonGreen: '#00ff88',
+            electricCyan: '#00f0ff',
+            vibrantBlue: '#2563eb',
+            skyElectric: '#38bdf8',
+            neonPurple: '#a855f7',
+            deepPurple: '#7c3aed',
+          },
+          boxShadow: {
+            'neon-green': '0 0 26px rgba(0, 255, 136, 0.34), 0 0 10px rgba(0, 240, 255, 0.20)',
+            'neon-green-lg': '0 0 42px rgba(0, 255, 136, 0.48), 0 0 16px rgba(0, 240, 255, 0.28)',
+            'neon-cyan': '0 0 32px rgba(0, 240, 255, 0.35), 0 0 12px rgba(37, 99, 235, 0.25)',
+            'neon-purple': '0 0 32px rgba(168, 85, 247, 0.36), 0 0 12px rgba(56, 189, 248, 0.22)',
+            'cyber-panel': '0 22px 55px rgba(0, 0, 0, 0.62)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Estilos cinematográficos: Gradient Sweep, 3D Tilt + Spotlight, Aurora Orbs, Kinetic Reveal, Marquee y Shimmer -->
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    /* Propiedad animable para bordes con gradiente cónico giratorio */
+    @property --border-angle {
+      syntax: '<angle>';
+      inherits: false;
+      initial-value: 0deg;
+    }
+
+    body {
+      background-color: #04060d;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Orbes aurora en movimiento continuo */
+    .aurora-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: -15;
+      will-change: transform, opacity;
+    }
+
+    .orb-1 {
+      width: 46vw;
+      height: 46vw;
+      max-width: 620px;
+      max-height: 620px;
+      top: -12%;
+      left: -8%;
+      background: radial-gradient(circle, rgba(0, 255, 136, 0.22) 0%, rgba(0, 240, 255, 0.10) 48%, transparent 72%);
+      animation: auroraFloat1 18s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 48vw;
+      height: 48vw;
+      max-width: 660px;
+      max-height: 660px;
+      top: 10%;
+      right: -12%;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.24) 0%, rgba(37, 99, 235, 0.14) 50%, transparent 72%);
+      animation: auroraFloat2 22s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 42vw;
+      height: 42vw;
+      max-width: 560px;
+      max-height: 560px;
+      bottom: -14%;
+      left: 26%;
+      background: radial-gradient(circle, rgba(0, 240, 255, 0.18) 0%, rgba(124, 58, 237, 0.14) 52%, transparent 75%);
+      animation: auroraFloat3 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraFloat1 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(7vw, 6vh, 0) scale(1.16); }
+    }
+
+    @keyframes auroraFloat2 {
+      0% { transform: translate3d(0, 0, 0) scale(1.05); }
+      100% { transform: translate3d(-8vw, 9vh, 0) scale(0.92); }
+    }
+
+    @keyframes auroraFloat3 {
+      0% { transform: translate3d(0, 0, 0) scale(0.96); }
+      100% { transform: translate3d(6vw, -7vh, 0) scale(1.15); }
+    }
+
+    /* Superficie Glassmorphism de Agencia Élite */
+    .cyber-glass {
+      background: linear-gradient(155deg, rgba(14, 21, 41, 0.84) 0%, rgba(8, 12, 26, 0.90) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    /* Gradiente multicolor animado para la tipografía digital del Hero */
+    .digital-rainbow-text {
+      background-image: linear-gradient(
+        100deg,
+        #00ff88 0%,
+        #00f0ff 22%,
+        #38bdf8 44%,
+        #2563eb 62%,
+        #a855f7 80%,
+        #00ff88 100%
+      );
+      background-size: 280% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientFlow 5.5s linear infinite;
+      filter: drop-shadow(0 0 22px rgba(0, 240, 255, 0.28));
+    }
+
+    .digital-green-cyan-text {
+      background-image: linear-gradient(
+        95deg,
+        #00ff88 0%,
+        #00f0ff 38%,
+        #38bdf8 72%,
+        #00ff88 100%
+      );
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientFlow 4.5s linear infinite;
+      filter: drop-shadow(0 0 18px rgba(0, 255, 136, 0.26));
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 280% 50%; }
+    }
+
+    /* Kinetic Reveal para palabras del Hero */
+    .kinetic-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(26px) scale(0.95);
+      filter: blur(8px);
+      animation: kineticIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes kineticIn {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    /* Bordes con gradiente cónico animado giratorio (Glow Border Sweep) */
+    .glow-border-wrap {
+      position: relative;
+      border-radius: 2rem;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--border-angle),
+        rgba(255, 255, 255, 0.08) 0deg,
+        var(--glow-c1, #00ff88) 70deg,
+        var(--glow-c2, #00f0ff) 130deg,
+        rgba(255, 255, 255, 0.06) 205deg,
+        var(--glow-c3, #a855f7) 295deg,
+        rgba(255, 255, 255, 0.08) 360deg
+      );
+      animation: spinBorder 5.5s linear infinite;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    .glow-border-wrap:hover {
+      animation-duration: 2.6s;
+    }
+
+    @keyframes spinBorder {
+      to { --border-angle: 360deg; }
+    }
+
+    /* Spotlight interactivo que sigue el puntero en tarjetas */
+    .tilt-spotlight {
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tilt-spotlight::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        var(--spot-color, rgba(0, 240, 255, 0.18)),
+        transparent 62%
+      );
+      z-index: 1;
+    }
+
+    .tilt-spotlight:hover::before {
+      opacity: 1;
+    }
+
+    /* Efecto Shimmer metálico en botones principales */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -130%;
+      width: 65%;
+      height: 200%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.45) 48%,
+        transparent 100%
+      );
+      transform: skewX(-20deg);
+      transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .btn-shimmer:hover::after {
+      left: 165%;
+    }
+
+    /* Íconos 3D flotantes en las tarjetas holográficas de ventajas */
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(3deg); }
+    }
+
+    .float-3d-icon {
+      animation: floatIcon 4s ease-in-out infinite;
+    }
+
+    /* Logo animado sutil */
+    @keyframes pulseBolt {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(0, 255, 136, 0.6)); }
+      50% { transform: scale(1.1); filter: drop-shadow(0 0 14px rgba(0, 240, 255, 0.9)); }
+    }
+
+    .logo-bolt {
+      animation: pulseBolt 2.8s ease-in-out infinite;
+    }
+
+    /* Transiciones cinematográficas SPA entre vistas (fade + blur + desplazamiento) */
+    .spa-view {
+      display: none;
+      opacity: 0;
+    }
+
+    .spa-view.active-view {
+      display: block;
+      animation: spaViewEnter 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes spaViewEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.99);
+        filter: blur(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    /* Cinta marquee tecnológica infinita */
+    .marquee-mask {
+      mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Animación al hacer scroll (IntersectionObserver) */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animación suave de tarjetas filtradas */
+    @keyframes cardPopIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card-pop {
+      animation: cardPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Acordeón fluido de Preguntas Frecuentes */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      opacity: 0;
+    }
+
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .faq-inner {
+      overflow: hidden;
+    }
+
+    .faq-chevron {
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Anillos de pulso verde neón para el botón flotante de WhatsApp */
+    @keyframes waRingPulse {
+      0% { transform: scale(1); opacity: 0.72; }
+      75% { transform: scale(1.62); opacity: 0; }
+      100% { transform: scale(1.62); opacity: 0; }
+    }
+
+    .wa-ring-1 {
+      animation: waRingPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .wa-ring-2 {
+      animation: waRingPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) 1.2s infinite;
+    }
+
+    /* Scrollbar cyber personalizada */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #04060d; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #00f0ff, #7c3aed);
+      border-radius: 9999px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-orb,
+      .glow-border-wrap,
+      .marquee-track,
+      .float-3d-icon,
+      .logo-bolt,
+      .wa-ring-1,
+      .wa-ring-2,
+      .digital-rainbow-text,
+      .digital-green-cyan-text {
+        animation: none !important;
+      }
+      .kinetic-word,
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+
+    /* Carrito de Cuentas Premium */
+    #cartOpen, #streamCart {
+      color: #f1f5f9;
+      background: #101827;
+      border: 1px solid #334155;
+    }
+    #cartOpen {
+      position: fixed;
+      z-index: 40;
+      bottom: max(1.25rem, env(safe-area-inset-bottom));
+      left: max(1.25rem, env(safe-area-inset-left));
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      min-height: 48px;
+      padding: .5rem .85rem;
+      border-radius: 999px;
+      box-shadow: 0 4px 20px #0008;
+      font-weight: 700;
+    }
+    #cartCount {
+      min-width: 1.65rem;
+      padding: .1rem .3rem;
+      border-radius: 999px;
+      text-align: center;
+      color: #062014;
+      background: #6ee7a7;
+    }
+    #streamCart {
+      position: fixed;
+      inset: 0 0 0 auto;
+      margin: 0;
+      width: min(100%, 28rem);
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      padding: 0;
+    }
+    #streamCart::backdrop { background: #030712c9; }
+    .cart-layout { display: flex; flex-direction: column; height: 100%; }
+    .cart-header, .cart-summary { padding: 1rem 1.25rem; }
+    .cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
+    .cart-header h2 { font-size: 1.35rem; font-weight: 700; }
+    .cart-items { flex: 1; overflow-y: auto; padding: .75rem 1.25rem; }
+    .cart-row { padding: .75rem 0; border-bottom: 1px solid #334155; }
+    .cart-unit, #cartNudge { color: #cbd5e1; font-size: .875rem; }
+    .cart-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; margin-top: .5rem; }
+    .cart-control {
+      min-width: 44px;
+      min-height: 44px;
+      padding: .25rem .55rem;
+      border: 1px solid #52647b;
+      border-radius: .5rem;
+    }
+    .cart-summary { border-top: 1px solid #334155; }
+    .cart-summary dl > div { display: flex; justify-content: space-between; gap: 1rem; }
+    .cart-savings { color: #6ee7a7; }
+    .cart-total { margin-top: .4rem; font-size: 1.15rem; font-weight: 700; }
+    #cartNudge { margin-top: .65rem; }
+    #cartCheckout {
+      display: block;
+      margin-top: .85rem;
+      padding: .65rem;
+      border-radius: .65rem;
+      text-align: center;
+      font-weight: 800;
+      color: #062014;
+      background: #6ee7a7;
+    }
+    #cartCheckout[aria-disabled="true"] { color: #d5dae2; background: #374151; cursor: default; }
+    #cartOpen:focus-visible, #streamCart :focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+
+  </style>
+</head>
+<body class="bg-voidBg text-slate-100 antialiased selection:bg-electricCyan selection:text-voidBg min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- CAPA AMBIENTAL MULTICAPA: ORBES AURORA + CANVAS 3D PERSPECTIVA        -->
+  <!-- ===================================================================== -->
+  <div class="aurora-orb orb-1" aria-hidden="true"></div>
+  <div class="aurora-orb orb-2" aria-hidden="true"></div>
+  <div class="aurora-orb orb-3" aria-hidden="true"></div>
+  <canvas id="cyberCanvas" class="fixed inset-0 -z-10 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+
+  <!-- ===================================================================== -->
+  <!-- NAVBAR FIJA CON GLASSMORPHISM Y SELECTOR DE VISTAS                    -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 cyber-glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-[74px] gap-3">
+
+        <!-- Logo animado EagleX Tech (sin ciudad ni menciones de cuentas) -->
+        <button
+          type="button"
+          data-nav-view="home"
+          class="flex items-center gap-3 group focus:outline-none text-left"
+          aria-label="Ir a Inicio de EagleX Tech"
+        >
+          <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-neonGreen via-electricCyan to-neonPurple p-[1.5px] shadow-neon-cyan group-hover:scale-105 transition-transform">
+            <div class="w-full h-full rounded-[14px] bg-voidBg flex items-center justify-center">
+              <!-- Ícono águila/rayo tech animado -->
+              <svg class="w-6 h-6 logo-bolt" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="brandBoltGrad" x1="3" y1="3" x2="25" y2="25">
+                    <stop offset="0%" stop-color="#00ff88" />
+                    <stop offset="50%" stop-color="#00f0ff" />
+                    <stop offset="100%" stop-color="#a855f7" />
+                  </linearGradient>
+                </defs>
+                <path d="M15.8 2.5L4.5 15.2h8.1L11.2 25.5 23.5 12.2h-8.2l.5-9.7z" fill="url(#brandBoltGrad)" />
+              </svg>
+            </div>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-display text-lg sm:text-xl font-bold tracking-tight text-white">
+              Eagle<span class="digital-green-cyan-text">X</span> Tech
+            </span>
+            <span class="block font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.22em] text-skyElectric/85 uppercase">
+              DIGITAL SOLUTIONS
+            </span>
+          </div>
+        </button>
+
+        <!-- Enlaces de navegación Escritorio -->
+        <nav class="hidden md:flex items-center gap-1.5 p-1.5 rounded-2xl bg-voidBg/80 border border-white/10" aria-label="Navegación principal">
+          <button type="button" data-nav-view="home" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200">
+            Inicio
+          </button>
+          <button type="button" data-nav-view="catalog" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200">
+            Cuentas Premium
+          </button>
+          <button type="button" data-nav-view="web" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200">
+            Cotizar Web
+          </button>
+        </nav>
+
+        <!-- Acciones derechas: WhatsApp + Menú hamburguesa -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a
+            id="navWaBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-shimmer inline-flex items-center gap-2 px-3.5 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-neonGreen to-emerald-400 text-voidBg font-display font-bold text-xs sm:text-sm shadow-neon-green hover:brightness-110 active:scale-95 transition-all"
+          >
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42z"/>
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+
+          <!-- Botón hamburguesa animado en móvil -->
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-deepSurface border border-white/15 text-slate-200 hover:border-electricCyan/70 hover:text-electricCyan transition-colors"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <span class="flex flex-col gap-1.5 w-5" id="hamburgerLines">
+              <span class="h-0.5 w-full bg-current rounded-full transition-all duration-300 origin-center"></span>
+              <span class="h-0.5 w-full bg-current rounded-full transition-all duration-300"></span>
+              <span class="h-0.5 w-full bg-current rounded-full transition-all duration-300 origin-center"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra switcher rápida para móvil -->
+      <div class="md:hidden pb-2.5">
+        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-voidBg/90 border border-white/10">
+          <button type="button" data-nav-view="home" class="nav-tab-mobile py-2 px-2 rounded-xl text-xs font-bold transition-all text-center">
+            Inicio
+          </button>
+          <button type="button" data-nav-view="catalog" class="nav-tab-mobile py-2 px-2 rounded-xl text-xs font-bold transition-all text-center">
+            Cuentas
+          </button>
+          <button type="button" data-nav-view="web" class="nav-tab-mobile py-2 px-2 rounded-xl text-xs font-bold transition-all text-center">
+            Cotizar Web
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú desplegable móvil animado -->
+    <div id="mobileMenu" class="hidden md:hidden bg-voidBg/95 backdrop-blur-2xl border-t border-white/10 px-4 py-4 space-y-2">
+      <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-deepSurface border border-white/10 mb-2">
+        <span class="font-mono text-[11px] text-slate-400">EAGLEX TECH</span>
+        <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-neonGreen">
+          <span class="w-2 h-2 rounded-full bg-neonGreen animate-pulse"></span>
+          SISTEMA EN LÍNEA
+        </span>
+      </div>
+      <button type="button" data-nav-view="home" class="w-full text-left px-4 py-3 rounded-xl font-display font-semibold text-sm text-slate-200 hover:bg-white/5 hover:text-electricCyan flex items-center justify-between transition-colors">
+        <span>Inicio</span>
+        <span class="text-slate-500">→</span>
+      </button>
+      <button type="button" data-nav-view="catalog" class="w-full text-left px-4 py-3 rounded-xl font-display font-semibold text-sm text-slate-200 hover:bg-white/5 hover:text-neonGreen flex items-center justify-between transition-colors">
+        <span>Cuentas Premium</span>
+        <span class="text-neonGreen">→</span>
+      </button>
+      <button type="button" data-nav-view="web" class="w-full text-left px-4 py-3 rounded-xl font-display font-semibold text-sm text-slate-200 hover:bg-white/5 hover:text-neonPurple flex items-center justify-between transition-colors">
+        <span>Cotizar Página Web</span>
+        <span class="text-neonPurple">→</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENEDOR PRINCIPAL SPA (3 VISTAS FLUIDAS)                           -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 pt-32 sm:pt-28 md:pt-24 pb-20">
+
+    <!-- =================================================================== -->
+    <!-- VISTA 1: INICIO (PORTADA HUB DE DECISIÓN)                           -->
+    <!-- =================================================================== -->
+    <section id="view-home" class="spa-view active-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- HERO CINEMATOGRÁFICO (SIN CIUDAD NI NOMBRES DE CUENTAS) -->
+        <div class="pt-4 sm:pt-8 lg:pt-12 pb-10 sm:pb-14 text-center max-w-4xl mx-auto">
+
+          <!-- Badges superiores limpios -->
+          <div class="flex flex-wrap items-center justify-center gap-2.5 mb-7 sm:mb-8">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-deepSurface/90 border border-electricCyan/35 shadow-neon-cyan">
+              <span class="w-2 h-2 rounded-full bg-gradient-to-r from-neonGreen to-electricCyan"></span>
+              <span class="font-mono text-[11px] sm:text-xs font-bold tracking-[0.16em] text-slate-100">
+                EAGLEX TECH · SOLUCIONES DIGITALES
+              </span>
+            </div>
+
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-neonGreen/10 border border-neonGreen/40">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neonGreen opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-neonGreen"></span>
+              </span>
+              <span class="font-mono text-[10px] sm:text-[11px] font-bold tracking-[0.18em] text-neonGreen uppercase">
+                SISTEMA EN LÍNEA
+              </span>
+            </div>
+          </div>
+
+          <!-- H1 Grande y Súper Colorido con Kinetic Reveal -->
+          <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-6">
+            <span class="kinetic-word text-white" style="animation-delay: 0.05s;">Tecnología</span>
+            <span class="kinetic-word digital-green-cyan-text ml-2" style="animation-delay: 0.16s;">Digital</span>
+            <span class="block mt-1.5">
+              <span class="kinetic-word digital-rainbow-text" style="animation-delay: 0.28s;">a tu Medida</span>
+            </span>
+          </h1>
+
+          <!-- Subtítulo limpio y tecnológico -->
+          <p class="kinetic-word max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-slate-300/95 leading-relaxed" style="animation-delay: 0.42s;">
+            Elige la solución que necesitas hoy. Desarrollamos sitios web modernos para impulsar negocios y gestionamos accesos digitales con soporte directo.
+          </p>
+        </div>
+
+        <!-- TARJETAS DE DECISIÓN LADO A LADO (IZQUIERDA: CUENTAS PREMIUM | DERECHA: COTIZAR PÁGINA WEB) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-6xl mx-auto mb-14 sm:mb-20">
+
+          <!-- IZQUIERDA: CUENTAS PREMIUM (ACCESO DIGITAL) -->
+          <div
+            class="glow-border-wrap tilt-card"
+            style="--glow-c1: #00ff88; --glow-c2: #00f0ff; --glow-c3: #2563eb;"
+          >
+            <div
+              role="button"
+              tabindex="0"
+              data-nav-view="catalog"
+              class="decision-card tilt-spotlight relative h-full rounded-[calc(2rem-1.5px)] cyber-glass p-7 sm:p-9 lg:p-10 shadow-cyber-panel flex flex-col justify-between cursor-pointer group"
+              style="--spot-color: rgba(0, 255, 136, 0.20);"
+            >
+              <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 bg-neonGreen/15 group-hover:bg-neonGreen/25 blur-[90px] rounded-full transition-colors"></div>
+              <div class="pointer-events-none absolute -bottom-24 -left-24 w-56 h-56 bg-electricCyan/15 blur-[90px] rounded-full"></div>
+
+              <div class="relative z-10">
+                <div class="flex items-center justify-between gap-3 mb-6">
+                  <span class="inline-flex items-center gap-2 font-mono text-xs font-bold tracking-[0.18em] text-neonGreen px-3.5 py-1.5 rounded-full bg-neonGreen/10 border border-neonGreen/35">
+                    <span class="w-1.5 h-1.5 rounded-full bg-neonGreen"></span>
+                    ACCESO DIGITAL
+                  </span>
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-neonGreen/25 via-electricCyan/20 to-vibrantBlue/25 border border-neonGreen/45 flex items-center justify-center text-neonGreen shadow-neon-green group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                  </div>
+                </div>
+
+                <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight mb-3.5">
+                  <span class="digital-green-cyan-text">Cuentas Premium</span>
+                </h2>
+
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                  Catálogo digital de entretenimiento, IA, productividad y licencias de software con activación rápida y garantía.
+                </p>
+
+                <div class="flex flex-wrap gap-2 mb-8">
+                  <span class="font-mono text-[11px] font-semibold px-3 py-1.5 rounded-xl bg-neonGreen/10 border border-neonGreen/25 text-emerald-200">Activación 5-15m</span>
+                  <span class="font-mono text-[11px] font-semibold px-3 py-1.5 rounded-xl bg-electricCyan/10 border border-electricCyan/25 text-cyan-200">+30 Servicios</span>
+                  <span class="font-mono text-[11px] font-semibold px-3 py-1.5 rounded-xl bg-vibrantBlue/15 border border-skyElectric/25 text-sky-200">Garantía Total</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                data-nav-view="catalog"
+                class="btn-shimmer relative z-10 w-full inline-flex items-center justify-center gap-3 py-4 px-6 rounded-2xl bg-gradient-to-r from-neonGreen via-emerald-400 to-electricCyan text-voidBg font-display font-bold text-base sm:text-lg shadow-neon-green group-hover:shadow-neon-green-lg active:scale-[0.98] transition-all"
+              >
+                <span>Ver Catálogo Digital</span>
+                <span class="group-hover:translate-x-1.5 transition-transform" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- DERECHA: COTIZAR PÁGINA WEB (ESTUDIO WEB) -->
+          <div
+            class="glow-border-wrap tilt-card"
+            style="--glow-c1: #a855f7; --glow-c2: #2563eb; --glow-c3: #00f0ff;"
+          >
+            <div
+              role="button"
+              tabindex="0"
+              data-nav-view="web"
+              class="decision-card tilt-spotlight relative h-full rounded-[calc(2rem-1.5px)] cyber-glass p-7 sm:p-9 lg:p-10 shadow-cyber-panel flex flex-col justify-between cursor-pointer group"
+              style="--spot-color: rgba(168, 85, 247, 0.22);"
+            >
+              <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 bg-neonPurple/20 group-hover:bg-neonPurple/30 blur-[90px] rounded-full transition-colors"></div>
+              <div class="pointer-events-none absolute -bottom-24 -left-24 w-56 h-56 bg-vibrantBlue/20 blur-[90px] rounded-full"></div>
+
+              <div class="relative z-10">
+                <div class="flex items-center justify-between gap-3 mb-6">
+                  <span class="inline-flex items-center gap-2 font-mono text-xs font-bold tracking-[0.18em] text-electricCyan px-3.5 py-1.5 rounded-full bg-electricCyan/10 border border-electricCyan/35">
+                    <span class="w-1.5 h-1.5 rounded-full bg-electricCyan"></span>
+                    ESTUDIO WEB
+                  </span>
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-neonPurple/30 via-vibrantBlue/30 to-electricCyan/30 border border-electricCyan/45 flex items-center justify-center text-electricCyan shadow-neon-purple group-hover:scale-110 group-hover:-rotate-3 transition-transform">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                    </svg>
+                  </div>
+                </div>
+
+                <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight mb-3.5">
+                  <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonPurple via-skyElectric to-electricCyan">Cotizar Página Web</span>
+                </h2>
+
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                  Diseño web profesional para negocios, tiendas, restaurantes, estéticas y emprendedores. Configura tu proyecto al instante.
+                </p>
+
+                <div class="flex flex-wrap gap-2 mb-8">
+                  <span class="font-mono text-[11px] font-semibold px-3 py-1.5 rounded-xl bg-neonPurple/15 border border-neonPurple/30 text-purple-200">100% Móvil</span>
+                  <span class="font-mono text-[11px] font-semibold px-3 py-1.5 rounded-xl bg-vibrantBlue/15 border border-skyElectric/30 text-sky-200">Cotización Directa</span>
+                  <span class="font-mono text-[11px] font-semibold px-3 py-1.5 rounded-xl bg-electricCyan/10 border border-electricCyan/30 text-cyan-200">SEO + WhatsApp</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                data-nav-view="web"
+                class="btn-shimmer relative z-10 w-full inline-flex items-center justify-center gap-3 py-4 px-6 rounded-2xl bg-gradient-to-r from-deepPurple via-vibrantBlue to-electricCyan text-white font-display font-bold text-base sm:text-lg shadow-neon-purple group-hover:shadow-neon-cyan active:scale-[0.98] transition-all"
+              >
+                <span>Cotizar mi Página Web</span>
+                <span class="group-hover:translate-x-1.5 transition-transform" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- CINTA MARQUEE TECNOLÓGICA INFINITA -->
+        <div class="reveal-on-scroll relative max-w-6xl mx-auto mb-16 sm:mb-24 py-4 rounded-2xl cyber-glass border border-white/10 marquee-mask overflow-hidden">
+          <div class="marquee-track flex items-center gap-6 sm:gap-10">
+            <!-- Bloque 1 -->
+            <div class="flex items-center gap-6 sm:gap-10 shrink-0 font-display font-semibold text-sm sm:text-base tracking-wide">
+              <span class="inline-flex items-center gap-2.5 text-neonGreen"><span class="w-2 h-2 rounded-full bg-neonGreen shadow-neon-green"></span>Diseño Ultrarrápido</span>
+              <span class="text-slate-600">✦</span>
+              <span class="inline-flex items-center gap-2.5 text-electricCyan"><span class="w-2 h-2 rounded-full bg-electricCyan"></span>Activación en Minutos</span>
+              <span class="text-slate-600">✦</span>
+              <span class="inline-flex items-center gap-2.5 text-skyElectric"><span class="w-2 h-2 rounded-full bg-skyElectric"></span>SEO y Posicionamiento</span>
+              <span class="text-slate-600">✦</span>
+              <span class="inline-flex items-center gap-2.5 text-neonPurple"><span class="w-2 h-2 rounded-full bg-neonPurple"></span>Atención Personalizada</span>
+              <span class="text-slate-600">✦</span>
+              <span class="inline-flex items-center gap-2.5 text-emerald-300"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Tecnología Responsiva</span>
+              <span class="text-slate-600">✦</span>
+              <span class="inline-flex items-center gap-2.5 text-cyan-300"><span class="w-2 h-2 rounded-full bg-electricCyan"></span>Garantía Real</span>
+              <span class="text-slate-600">✦</span>
+            </div>
+            <!-- Bloque 2 duplicado para loop perfecto sin saltos -->
+            <div class="flex items-center gap-6 sm:gap-10 shrink-0 font-display font-semibold text-sm sm:text-base tracking-wide" aria-hidden="true">
+              <span class="inline-flex items-center gap-2.5 text-neonGreen"><span class="w-2 h-2 rounded-full bg-neonGreen shadow-neon-green"></span>Diseño Ultrarrápido</span>
+              <span class="text-slate-600">✦</span>
+              <span class="inline-flex items-center gap-2.5 text-electricCyan"><span class="w-2 h-2 rounded-full bg-electricCyan"></span>Activación en Minutos</span>
+              <span class="text-slate-600">✦</span>
+              <span class="inline-flex items-center gap-2.5 text-skyElectric"><span class="w-2 h-2 rounded-full bg-skyElectric"></span>SEO y Posicionamiento</span>
+              <span class="text-slate-600">✦</span>
+              <span class="inline-flex items-center gap-2.5 text-neonPurple"><span class="w-2 h-2 rounded-full bg-neonPurple"></span>Atención Personalizada</span>
+              <span class="text-slate-600">✦</span>
+              <span class="inline-flex items-center gap-2.5 text-emerald-300"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Tecnología Responsiva</span>
+              <span class="text-slate-600">✦</span>
+              <span class="inline-flex items-center gap-2.5 text-cyan-300"><span class="w-2 h-2 rounded-full bg-electricCyan"></span>Garantía Real</span>
+              <span class="text-slate-600">✦</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN ULTRA LLAMATIVA: ¿POR QUÉ ELEGIR EAGLEX TECH? (4 TARJETAS HOLOGRÁFICAS SIN NÚMEROS NI //) -->
+        <div class="max-w-6xl mx-auto">
+          <div class="reveal-on-scroll text-center mb-10 sm:mb-12">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-deepSurface/90 border border-neonPurple/40 font-mono text-[11px] font-bold tracking-[0.2em] text-electricCyan uppercase mb-4">
+              ESTÁNDAR DE ALTO IMPACTO
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
+              ¿Por qué elegir <span class="digital-rainbow-text">EagleX Tech</span>?
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base mt-3 max-w-2xl mx-auto">
+              Potencia digital, soporte humano inmediato y transparencia total en cada servicio.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+
+            <!-- Tarjeta Holográfica 1: Activación Rápida (Verde neón) -->
+            <div class="reveal-on-scroll glow-border-wrap tilt-card" style="transition-delay: 0.05s; --glow-c1: #00ff88; --glow-c2: #10b981; --glow-c3: #00f0ff;">
+              <div class="tilt-spotlight h-full rounded-[calc(2rem-1.5px)] cyber-glass p-6 flex flex-col justify-between" style="--spot-color: rgba(0, 255, 136, 0.24);">
+                <div class="relative z-10">
+                  <div class="relative w-14 h-14 mb-5">
+                    <div class="absolute inset-0 bg-neonGreen/35 blur-xl rounded-full"></div>
+                    <div class="float-3d-icon relative w-14 h-14 rounded-2xl bg-gradient-to-br from-neonGreen/30 to-emerald-600/20 border border-neonGreen/60 flex items-center justify-center text-neonGreen shadow-neon-green">
+                      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                  </div>
+                  <div class="inline-flex items-baseline gap-1 px-3 py-1 rounded-full bg-neonGreen/15 border border-neonGreen/35 font-mono text-xs font-bold text-neonGreen mb-3">
+                    <span class="counter-val" data-target="5">5</span>–<span class="counter-val" data-target="15">15</span> min
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-white mb-2">Activación Rápida</h3>
+                  <p class="text-sm text-slate-300/90 leading-relaxed">Entregas ágiles en minutos y flujos claros sin filas ni esperas innecesarias.</p>
+                </div>
+                <div class="relative z-10 mt-5 h-1 w-full rounded-full bg-white/5 overflow-hidden">
+                  <div class="h-full w-4/5 rounded-full bg-gradient-to-r from-neonGreen to-electricCyan"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tarjeta Holográfica 2: Garantía Real (Cian eléctrico) -->
+            <div class="reveal-on-scroll glow-border-wrap tilt-card" style="transition-delay: 0.14s; --glow-c1: #00f0ff; --glow-c2: #38bdf8; --glow-c3: #2563eb;">
+              <div class="tilt-spotlight h-full rounded-[calc(2rem-1.5px)] cyber-glass p-6 flex flex-col justify-between" style="--spot-color: rgba(0, 240, 255, 0.24);">
+                <div class="relative z-10">
+                  <div class="relative w-14 h-14 mb-5">
+                    <div class="absolute inset-0 bg-electricCyan/35 blur-xl rounded-full"></div>
+                    <div class="float-3d-icon relative w-14 h-14 rounded-2xl bg-gradient-to-br from-electricCyan/30 to-vibrantBlue/25 border border-electricCyan/60 flex items-center justify-center text-electricCyan shadow-neon-cyan" style="animation-delay: 0.6s;">
+                      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                  </div>
+                  <div class="inline-flex items-baseline gap-1 px-3 py-1 rounded-full bg-electricCyan/15 border border-electricCyan/35 font-mono text-xs font-bold text-electricCyan mb-3">
+                    <span class="counter-val" data-target="100">100</span>% Respaldo
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-white mb-2">Garantía Real</h3>
+                  <p class="text-sm text-slate-300/90 leading-relaxed">Continuidad asegurada, respaldo técnico activo y acompañamiento real todo tu periodo.</p>
+                </div>
+                <div class="relative z-10 mt-5 h-1 w-full rounded-full bg-white/5 overflow-hidden">
+                  <div class="h-full w-full rounded-full bg-gradient-to-r from-electricCyan to-vibrantBlue"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tarjeta Holográfica 3: Precios Accesibles (Azul-Morado) -->
+            <div class="reveal-on-scroll glow-border-wrap tilt-card" style="transition-delay: 0.22s; --glow-c1: #38bdf8; --glow-c2: #2563eb; --glow-c3: #a855f7;">
+              <div class="tilt-spotlight h-full rounded-[calc(2rem-1.5px)] cyber-glass p-6 flex flex-col justify-between" style="--spot-color: rgba(168, 85, 247, 0.25);">
+                <div class="relative z-10">
+                  <div class="relative w-14 h-14 mb-5">
+                    <div class="absolute inset-0 bg-neonPurple/35 blur-xl rounded-full"></div>
+                    <div class="float-3d-icon relative w-14 h-14 rounded-2xl bg-gradient-to-br from-vibrantBlue/30 to-neonPurple/30 border border-neonPurple/60 flex items-center justify-center text-neonPurple shadow-neon-purple" style="animation-delay: 1.2s;">
+                      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                  </div>
+                  <div class="inline-flex items-baseline gap-1 px-3 py-1 rounded-full bg-neonPurple/15 border border-neonPurple/40 font-mono text-xs font-bold text-purple-300 mb-3">
+                    Ahorro Mensual
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-white mb-2">Precios Accesibles</h3>
+                  <p class="text-sm text-slate-300/90 leading-relaxed">Tarifas claras en MXN para ahorrar cada mes o lanzar tu sitio web sin costos inflados.</p>
+                </div>
+                <div class="relative z-10 mt-5 h-1 w-full rounded-full bg-white/5 overflow-hidden">
+                  <div class="h-full w-11/12 rounded-full bg-gradient-to-r from-vibrantBlue to-neonPurple"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tarjeta Holográfica 4: Soporte Directo por WhatsApp (Verde-Esmeralda) -->
+            <div class="reveal-on-scroll glow-border-wrap tilt-card" style="transition-delay: 0.30s; --glow-c1: #10b981; --glow-c2: #00ff88; --glow-c3: #38bdf8;">
+              <div class="tilt-spotlight h-full rounded-[calc(2rem-1.5px)] cyber-glass p-6 flex flex-col justify-between" style="--spot-color: rgba(16, 185, 129, 0.25);">
+                <div class="relative z-10">
+                  <div class="relative w-14 h-14 mb-5">
+                    <div class="absolute inset-0 bg-emerald-400/35 blur-xl rounded-full"></div>
+                    <div class="float-3d-icon relative w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/30 to-neonGreen/25 border border-emerald-400/60 flex items-center justify-center text-emerald-300 shadow-neon-green" style="animation-delay: 1.8s;">
+                      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                    </div>
+                  </div>
+                  <div class="inline-flex items-baseline gap-1 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-mono text-xs font-bold text-emerald-300 mb-3">
+                    Atención Diaria
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-white mb-2">Soporte Directo por WhatsApp</h3>
+                  <p class="text-sm text-slate-300/90 leading-relaxed">Atención humana personalizada los 7 días para resolver dudas, renovaciones o ajustes.</p>
+                </div>
+                <div class="relative z-10 mt-5 h-1 w-full rounded-full bg-white/5 overflow-hidden">
+                  <div class="h-full w-11/12 rounded-full bg-gradient-to-r from-emerald-400 to-neonGreen"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VISTA 2: CUENTAS PREMIUM (CATÁLOGO + BAJO PEDIDO + FAQ PROPIO)      -->
+    <!-- =================================================================== -->
+    <section id="view-catalog" class="spa-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Cabecera + Botón volver -->
+        <div class="pt-3 sm:pt-6 mb-8">
+          <button
+            type="button"
+            data-nav-view="home"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-deepSurface/90 border border-white/15 hover:border-neonGreen/70 text-sm font-semibold text-slate-200 hover:text-neonGreen transition-all mb-6 active:scale-95"
+          >
+            <span aria-hidden="true">←</span>
+            <span>Volver a Inicio</span>
+          </button>
+
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-2 font-mono text-xs font-bold tracking-[0.2em] text-neonGreen uppercase mb-2">
+                <span class="w-2 h-2 rounded-full bg-neonGreen animate-pulse"></span>
+                ACCESO DIGITAL VERIFICADO
+              </span>
+              <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
+                <span class="digital-green-cyan-text">Catálogo Digital Premium</span>
+              </h1>
+              <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+                Precios claros en MXN con garantía activa y entrega directa por WhatsApp. Busca tu plataforma favorita o filtra por categoría.
+              </p>
+            </div>
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-neonGreen/10 border border-neonGreen/35 self-start md:self-auto">
+              <span class="w-2 h-2 rounded-full bg-neonGreen animate-pulse"></span>
+              <span class="font-mono text-xs text-neonGreen font-bold">ENTREGAS ACTIVAS HOY</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de búsqueda en vivo + Filtros animados -->
+        <div class="rounded-3xl cyber-glass border border-white/10 p-4 sm:p-5 mb-8 space-y-4 shadow-cyber-panel">
+          <div class="relative">
+            <svg class="w-5 h-5 text-electricCyan absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+            </svg>
+            <input
+              id="catalogSearchInput"
+              type="search"
+              placeholder="Buscar plataforma o licencia (ej. Netflix, Spotify, Gemini, Office, IPTV...)"
+              class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-voidBg/90 border border-white/15 focus:border-neonGreen focus:ring-2 focus:ring-neonGreen/25 text-white placeholder-slate-500 text-sm sm:text-base outline-none transition-all"
+            />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 sm:gap-2.5" role="tablist" aria-label="Filtros del catálogo">
+            <button type="button" data-cat-filter="all" class="cat-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all">
+              Todos
+            </button>
+            <button type="button" data-cat-filter="streaming" class="cat-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all">
+              Streaming
+            </button>
+            <button type="button" data-cat-filter="software" class="cat-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all">
+              IA y Software
+            </button>
+            <button type="button" data-cat-filter="ondemand" class="cat-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all">
+              Bajo Pedido
+            </button>
+          </div>
+        </div>
+
+        <!-- Cuadrícula de 15 cuentas -->
+        <div id="mainCatalogWrapper">
+          <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+        <!-- Estado vacío cuando no hay coincidencias -->
+        <div id="catalogEmptyState" class="hidden rounded-3xl cyber-glass border border-white/10 p-10 text-center my-6">
+          <p class="font-display text-xl font-bold text-white mb-2">No encontramos coincidencias exactas</p>
+          <p class="text-sm text-slate-400 mb-5">¿Buscas alguna plataforma o licencia específica? Escríbenos directo y verificamos stock al momento.</p>
+          <a
+            id="emptySearchWaBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-shimmer inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-neonGreen text-voidBg font-display font-bold text-sm shadow-neon-green"
+          >
+            <span>Preguntar por WhatsApp</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <!-- Subsección: Más plataformas y apps bajo pedido (17 chips) -->
+        <div id="onDemandSection" class="mt-10 sm:mt-14 rounded-[2rem] cyber-glass border border-neonPurple/35 p-6 sm:p-8 lg:p-10 shadow-cyber-panel relative overflow-hidden">
+          <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 bg-neonPurple/20 blur-[100px] rounded-full"></div>
+
+          <div class="relative flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+            <div>
+              <span class="font-mono text-xs font-bold tracking-[0.2em] text-neonPurple uppercase">CATÁLOGO EXTENDIDO</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+                Más plataformas y apps <span class="digital-green-cyan-text">bajo pedido</span>
+              </h2>
+              <p class="text-sm text-slate-400 mt-1.5">
+                Toca cualquier plataforma para abrir WhatsApp y consultar precio y disponibilidad al instante.
+              </p>
+            </div>
+            <span id="chipsCountBadge" class="font-mono text-xs font-semibold text-cyan-200 px-3.5 py-1.5 rounded-xl bg-electricCyan/10 border border-electricCyan/30 self-start sm:self-auto">
+              17 plataformas
+            </span>
+          </div>
+
+          <div id="onDemandChipsGrid" class="relative flex flex-wrap gap-2.5 sm:gap-3"></div>
+        </div>
+
+        <!-- PREGUNTAS FRECUENTES SOBRE CUENTAS PREMIUM (DENTRO DE ESTA VISTA) -->
+        <div class="max-w-4xl mx-auto mt-14 sm:mt-20">
+          <div class="text-center mb-8">
+            <span class="font-mono text-xs font-bold tracking-[0.2em] text-neonGreen uppercase">RESOLVEMOS TUS DUDAS</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1.5">
+              Preguntas Frecuentes sobre <span class="digital-green-cyan-text">Cuentas Premium</span>
+            </h2>
+          </div>
+
+          <div class="space-y-3 faq-group">
+            <!-- FAQ Cuentas 1 -->
+            <div class="faq-item rounded-2xl cyber-glass border border-white/10 hover:border-neonGreen/50 transition-colors" data-open="true">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left focus:outline-none" aria-expanded="true">
+                <span class="font-display font-semibold text-base sm:text-lg text-white">¿Cuánto tardan en entregar mi cuenta?</span>
+                <span class="w-8 h-8 rounded-xl bg-neonGreen/10 border border-neonGreen/30 flex items-center justify-center shrink-0 text-neonGreen">
+                  <svg class="faq-chevron w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </span>
+              </button>
+              <div class="faq-content">
+                <div class="faq-inner">
+                  <p class="px-5 pb-5 pt-3 text-sm text-slate-300 leading-relaxed border-t border-white/5">
+                    Una vez confirmado tu pago, recibes tus datos de acceso o licencia digital directo en WhatsApp en un promedio de <strong class="text-neonGreen">5 a 15 minutos</strong> dentro de nuestro horario de atención.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ Cuentas 2 -->
+            <div class="faq-item rounded-2xl cyber-glass border border-white/10 hover:border-neonGreen/50 transition-colors" data-open="false">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left focus:outline-none" aria-expanded="false">
+                <span class="font-display font-semibold text-base sm:text-lg text-white">¿Cómo puedo pagar?</span>
+                <span class="w-8 h-8 rounded-xl bg-neonGreen/10 border border-neonGreen/30 flex items-center justify-center shrink-0 text-neonGreen">
+                  <svg class="faq-chevron w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </span>
+              </button>
+              <div class="faq-content">
+                <div class="faq-inner">
+                  <p class="px-5 pb-5 pt-3 text-sm text-slate-300 leading-relaxed border-t border-white/5">
+                    Aceptamos <strong class="text-white">transferencia bancaria (SPEI)</strong>, <strong class="text-white">depósito en OXXO o corresponsales</strong> y pagos locales acordados por WhatsApp. Te compartimos los datos al instante de tu pedido.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ Cuentas 3 -->
+            <div class="faq-item rounded-2xl cyber-glass border border-white/10 hover:border-neonGreen/50 transition-colors" data-open="false">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left focus:outline-none" aria-expanded="false">
+                <span class="font-display font-semibold text-base sm:text-lg text-white">¿Qué pasa si falla una cuenta?</span>
+                <span class="w-8 h-8 rounded-xl bg-neonGreen/10 border border-neonGreen/30 flex items-center justify-center shrink-0 text-neonGreen">
+                  <svg class="faq-chevron w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </span>
+              </button>
+              <div class="faq-content">
+                <div class="faq-inner">
+                  <p class="px-5 pb-5 pt-3 text-sm text-slate-300 leading-relaxed border-t border-white/5">
+                    Solo nos envías una captura del error por WhatsApp y nuestro equipo te atiende de inmediato para <strong class="text-electricCyan">reestablecer o reponer el acceso sin costo adicional</strong> durante tu periodo vigente.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ Cuentas 4 -->
+            <div class="faq-item rounded-2xl cyber-glass border border-white/10 hover:border-neonGreen/50 transition-colors" data-open="false">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left focus:outline-none" aria-expanded="false">
+                <span class="font-display font-semibold text-base sm:text-lg text-white">¿Las cuentas tienen garantía y renovación?</span>
+                <span class="w-8 h-8 rounded-xl bg-neonGreen/10 border border-neonGreen/30 flex items-center justify-center shrink-0 text-neonGreen">
+                  <svg class="faq-chevron w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </span>
+              </button>
+              <div class="faq-content">
+                <div class="faq-inner">
+                  <p class="px-5 pb-5 pt-3 text-sm text-slate-300 leading-relaxed border-t border-white/5">
+                    Sí. Todos los servicios cuentan con <strong class="text-neonGreen">garantía completa por el tiempo contratado</strong> y podemos renovar mes con mes para que no pierdas tu continuidad ni tu perfil.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VISTA 3: COTIZADOR DE PÁGINAS WEB (ENCUESTA INTERACTIVA SIN MOCKUP) -->
+    <!-- =================================================================== -->
+    <section id="view-web" class="spa-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Cabecera + Botón volver -->
+        <div class="pt-3 sm:pt-6 mb-8 sm:mb-10">
+          <button
+            type="button"
+            data-nav-view="home"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-deepSurface/90 border border-white/15 hover:border-electricCyan/70 text-sm font-semibold text-slate-200 hover:text-electricCyan transition-all mb-6 active:scale-95"
+          >
+            <span aria-hidden="true">←</span>
+            <span>Volver a Inicio</span>
+          </button>
+
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-2 font-mono text-xs font-bold tracking-[0.2em] text-electricCyan uppercase mb-2">
+                <span class="w-2 h-2 rounded-full bg-electricCyan animate-pulse"></span>
+                ESTUDIO DE DESARROLLO WEB
+              </span>
+              <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
+                Cotizador de <span class="digital-rainbow-text">Páginas Web</span>
+              </h1>
+              <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+                Elige el tipo de negocio, marca todos los módulos que deseas y registra tu cotización al instante o pide más detalles por WhatsApp.
+              </p>
+            </div>
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-neonPurple/15 border border-neonPurple/40 self-start md:self-auto">
+              <span class="w-2 h-2 rounded-full bg-electricCyan animate-pulse"></span>
+              <span class="font-mono text-xs text-purple-200 font-bold">DISEÑO · SEO · MÓVIL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- GRID DE 2 COLUMNAS EQUILIBRADAS (IZQUIERDA: TIPO DE NEGOCIO | DERECHA: ENCUESTA) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
+
+          <!-- COLUMNA IZQUIERDA: TIPO DE NEGOCIO -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="rounded-3xl cyber-glass border border-white/10 p-5 sm:p-7 shadow-cyber-panel">
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <div>
+                  <span class="font-mono text-[11px] font-bold tracking-[0.18em] text-electricCyan uppercase">SELECCIÓN DE GIRO</span>
+                  <h2 class="font-display text-2xl font-bold text-white mt-0.5">Tipo de negocio</h2>
+                </div>
+                <span id="totalBusinessTypesBadge" class="font-mono text-xs font-semibold text-slate-300 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">
+                  6 opciones
+                </span>
+              </div>
+
+              <!-- Tarjetas seleccionables (6 base + aprobadas por admin) -->
+              <div id="businessTypeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3"></div>
+
+              <!-- Panel condicional cuando el usuario selecciona "Otro" -->
+              <div id="otherBusinessPanel" class="hidden mt-5 rounded-2xl bg-voidBg/90 border border-electricCyan/45 p-4 sm:p-5 space-y-3.5 shadow-neon-cyan card-pop">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="otherBusinessInput" class="font-display font-bold text-sm text-electricCyan">
+                    Escribe tu tipo de negocio
+                  </label>
+                  <span class="font-mono text-[10px] text-slate-400 uppercase">Sugerencia</span>
+                </div>
+                <input
+                  id="otherBusinessInput"
+                  type="text"
+                  maxlength="60"
+                  placeholder="Ej. Gimnasio, Veterinaria, Taller Mecánico, Papelería..."
+                  class="w-full px-4 py-3 rounded-xl bg-deepSurface border border-white/15 focus:border-electricCyan focus:ring-2 focus:ring-electricCyan/25 text-white placeholder-slate-500 text-sm outline-none transition-all"
+                />
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                  <button
+                    id="submitBusinessRequestBtn"
+                    type="button"
+                    class="btn-shimmer flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-electricCyan to-vibrantBlue text-voidBg font-display font-bold text-xs sm:text-sm shadow-neon-cyan hover:brightness-110 active:scale-95 transition-all"
+                  >
+                    <span>Enviar solicitud de giro</span>
+                    <span aria-hidden="true">✦</span>
+                  </button>
+                </div>
+                <p id="otherBusinessFeedback" class="hidden text-xs font-medium text-neonGreen flex items-center gap-1.5"></p>
+                <p class="text-[11px] text-slate-400 leading-relaxed">
+                  Tu giro se usará automáticamente en tu cotización y se enviará para revisión del administrador para sumarlo al catálogo oficial.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMNA DERECHA: ENCUESTA DE TU PROYECTO WEB (SIN VISTA PREVIA MÓVIL) -->
+          <div class="lg:col-span-7">
+            <form id="webQuoteForm" class="rounded-3xl cyber-glass border border-neonPurple/35 p-5 sm:p-8 shadow-cyber-panel space-y-6" novalidate>
+
+              <!-- Título de la encuesta -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-white/10">
+                <div>
+                  <span class="font-mono text-[11px] font-bold tracking-[0.18em] text-neonPurple uppercase">CONFIGURA TU SITIO</span>
+                  <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-0.5">
+                    Encuesta de tu Proyecto Web
+                  </h2>
+                </div>
+                <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-neonGreen px-3 py-1.5 rounded-full bg-neonGreen/10 border border-neonGreen/30 self-start sm:self-auto">
+                  <span class="w-1.5 h-1.5 rounded-full bg-neonGreen animate-pulse"></span>
+                  REGISTRO EN VIVO
+                </span>
+              </div>
+
+              <!-- 1 y 2. Proyecto + Giro sincronizado -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="projectNameInput" class="block font-display font-bold text-sm text-slate-200 mb-2">
+                    Proyecto <span class="text-slate-400 font-normal">(Nombre de tu página web)</span>
+                  </label>
+                  <input
+                    id="projectNameInput"
+                    type="text"
+                    maxlength="70"
+                    required
+                    placeholder="Ej. Tacos El Patrón, Studio Luna..."
+                    class="w-full px-4 py-3.5 rounded-2xl bg-voidBg/90 border border-white/15 focus:border-electricCyan focus:ring-2 focus:ring-electricCyan/25 text-white placeholder-slate-500 text-sm sm:text-base outline-none transition-all"
+                  />
+                </div>
+
+                <div>
+                  <label for="giroQuickSelect" class="block font-display font-bold text-sm text-slate-200 mb-2">
+                    Giro <span class="text-slate-400 font-normal">(Sincronizado)</span>
+                  </label>
+                  <select
+                    id="giroQuickSelect"
+                    class="w-full px-4 py-3.5 rounded-2xl bg-voidBg/90 border border-white/15 focus:border-neonPurple focus:ring-2 focus:ring-neonPurple/30 text-white text-sm sm:text-base outline-none transition-all cursor-pointer"
+                  ></select>
+                  <p id="customGiroBadge" class="hidden mt-1.5 font-mono text-[11px] text-electricCyan truncate"></p>
+                </div>
+              </div>
+
+              <!-- 3. Módulos seleccionados (10 casillas interactivas, todas marcables) -->
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                  <div>
+                    <h3 class="font-display font-bold text-base sm:text-lg text-white">Módulos seleccionados</h3>
+                    <p class="text-xs text-slate-400">Marca todas las opciones que quieras incluir en tu página web.</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span id="selectedModulesCount" class="font-mono text-xs font-bold text-neonGreen px-3 py-1 rounded-full bg-neonGreen/10 border border-neonGreen/35">
+                      3 marcados
+                    </span>
+                    <button
+                      id="toggleAllModulesBtn"
+                      type="button"
+                      class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-colors"
+                    >
+                      Marcar todos
+                    </button>
+                  </div>
+                </div>
+
+                <div id="webModulesChecklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+              </div>
+
+              <!-- 4. Sugerencias y todo lo que quiere en su página web -->
+              <div>
+                <label for="projectSuggestionsInput" class="block font-display font-bold text-sm sm:text-base text-slate-200 mb-2">
+                  Sugerencias y todo lo que quieres en tu página web
+                </label>
+                <textarea
+                  id="projectSuggestionsInput"
+                  rows="4"
+                  maxlength="900"
+                  placeholder="Cuéntanos tus colores favoritos, secciones especiales, páginas de referencia, si ya tienes logo o cualquier idea que imagines para tu sitio..."
+                  class="w-full px-4 py-3.5 rounded-2xl bg-voidBg/90 border border-white/15 focus:border-neonPurple focus:ring-2 focus:ring-neonPurple/25 text-white placeholder-slate-500 text-sm sm:text-base outline-none transition-all resize-y"
+                ></textarea>
+              </div>
+
+              <!-- Mensaje de validación en línea -->
+              <p id="quoteFormError" class="hidden text-xs sm:text-sm font-semibold text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-4 py-2.5"></p>
+
+              <!-- 5. DOS BOTONES CLAROS Y GRANDES AL FINAL -->
+              <div class="pt-2 space-y-3">
+                <button
+                  id="saveQuoteBtn"
+                  type="submit"
+                  class="btn-shimmer w-full inline-flex items-center justify-center gap-3 py-4 px-6 rounded-2xl bg-gradient-to-r from-deepPurple via-vibrantBlue to-electricCyan text-white font-display font-bold text-base sm:text-lg shadow-neon-purple hover:shadow-neon-cyan active:scale-[0.98] transition-all"
+                >
+                  <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span id="saveQuoteBtnLabel">Enviar Cotización</span>
+                </button>
+
+                <a
+                  id="quoteMoreInfoWaBtn"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-shimmer w-full inline-flex items-center justify-center gap-3 py-4 px-6 rounded-2xl bg-gradient-to-r from-neonGreen to-emerald-400 text-voidBg font-display font-bold text-base sm:text-lg shadow-neon-green hover:shadow-neon-green-lg hover:brightness-105 active:scale-[0.98] transition-all"
+                >
+                  <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42z"/>
+                  </svg>
+                  <span>Solicitar más información por WhatsApp</span>
+                </a>
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+        <!-- PREGUNTAS FRECUENTES SOBRE PÁGINAS WEB (DENTRO DE ESTA VISTA) -->
+        <div class="max-w-4xl mx-auto mt-14 sm:mt-20">
+          <div class="text-center mb-8">
+            <span class="font-mono text-xs font-bold tracking-[0.2em] text-electricCyan uppercase">RESOLVEMOS TUS DUDAS</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1.5">
+              Preguntas Frecuentes sobre <span class="text-transparent bg-clip-text bg-gradient-to-r from-electricCyan to-neonPurple">Páginas Web</span>
+            </h2>
+          </div>
+
+          <div class="space-y-3 faq-group">
+            <!-- FAQ Web 1 -->
+            <div class="faq-item rounded-2xl cyber-glass border border-white/10 hover:border-electricCyan/50 transition-colors" data-open="true">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left focus:outline-none" aria-expanded="true">
+                <span class="font-display font-semibold text-base sm:text-lg text-white">¿Cuánto tardan en entregar mi página web?</span>
+                <span class="w-8 h-8 rounded-xl bg-electricCyan/10 border border-electricCyan/30 flex items-center justify-center shrink-0 text-electricCyan">
+                  <svg class="faq-chevron w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </span>
+              </button>
+              <div class="faq-content">
+                <div class="faq-inner">
+                  <p class="px-5 pb-5 pt-3 text-sm text-slate-300 leading-relaxed border-t border-white/5">
+                    Dependiendo de los módulos elegidos, una página profesional lista para vender se entrega en un promedio de <strong class="text-electricCyan">2 a 5 días hábiles</strong>, con avances en vivo para que apruebes cada detalle.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ Web 2 -->
+            <div class="faq-item rounded-2xl cyber-glass border border-white/10 hover:border-electricCyan/50 transition-colors" data-open="false">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left focus:outline-none" aria-expanded="false">
+                <span class="font-display font-semibold text-base sm:text-lg text-white">¿Cómo funciona la cotización y el pago?</span>
+                <span class="w-8 h-8 rounded-xl bg-electricCyan/10 border border-electricCyan/30 flex items-center justify-center shrink-0 text-electricCyan">
+                  <svg class="faq-chevron w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </span>
+              </button>
+              <div class="faq-content">
+                <div class="faq-inner">
+                  <p class="px-5 pb-5 pt-3 text-sm text-slate-300 leading-relaxed border-t border-white/5">
+                    Al enviar tu encuesta revisamos tu giro y módulos para darte un presupuesto exacto sin letras chiquitas. Normalmente trabajamos con un <strong class="text-white">anticipo para arrancar</strong> y el resto al entregarte tu sitio terminado.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ Web 3 -->
+            <div class="faq-item rounded-2xl cyber-glass border border-white/10 hover:border-electricCyan/50 transition-colors" data-open="false">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left focus:outline-none" aria-expanded="false">
+                <span class="font-display font-semibold text-base sm:text-lg text-white">¿Mi página se verá bien en celular?</span>
+                <span class="w-8 h-8 rounded-xl bg-electricCyan/10 border border-electricCyan/30 flex items-center justify-center shrink-0 text-electricCyan">
+                  <svg class="faq-chevron w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </span>
+              </button>
+              <div class="faq-content">
+                <div class="faq-inner">
+                  <p class="px-5 pb-5 pt-3 text-sm text-slate-300 leading-relaxed border-t border-white/5">
+                    Totalmente. Diseñamos con enfoque <strong class="text-neonGreen">Mobile-First</strong> para que cargue velozmente y luzca espectacular en celulares, tablets y computadoras, con botones grandes listos para tocar.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ Web 4 -->
+            <div class="faq-item rounded-2xl cyber-glass border border-white/10 hover:border-electricCyan/50 transition-colors" data-open="false">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left focus:outline-none" aria-expanded="false">
+                <span class="font-display font-semibold text-base sm:text-lg text-white">¿Puedo pedir funciones personalizadas?</span>
+                <span class="w-8 h-8 rounded-xl bg-electricCyan/10 border border-electricCyan/30 flex items-center justify-center shrink-0 text-electricCyan">
+                  <svg class="faq-chevron w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </span>
+              </button>
+              <div class="faq-content">
+                <div class="faq-inner">
+                  <p class="px-5 pb-5 pt-3 text-sm text-slate-300 leading-relaxed border-t border-white/5">
+                    ¡Claro que sí! En la caja de sugerencias puedes describir exactamente qué necesitas: catálogos dinámicos, agendas, calculadoras, animaciones especiales o integraciones a la medida de tu marca.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PIE DE PÁGINA (SIN '//', CON UBICACIÓN DISCRETA Y BOTÓN ADMIN)        -->
+  <!-- ===================================================================== -->
+  <footer class="mt-auto border-t border-white/10 bg-[#03050b] pt-12 pb-24 sm:pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-white/10">
+
+        <!-- Marca, descripción y ubicación discreta -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neonGreen via-electricCyan to-neonPurple p-[1.5px]">
+              <div class="w-full h-full rounded-[10px] bg-voidBg flex items-center justify-center">
+                <svg class="w-5 h-5 text-neonGreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M13 2L3 14h7l-1 8 12-13h-7l-1-7z" />
+                </svg>
+              </div>
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-bold text-white">
+                Eagle<span class="digital-green-cyan-text">X</span> Tech
+              </h3>
+              <p class="font-mono text-[10px] tracking-[0.2em] text-skyElectric/80 uppercase">DIGITAL SOLUTIONS</p>
+            </div>
+          </div>
+
+          <p class="text-sm text-slate-400 leading-relaxed max-w-md">
+            Desarrollo de páginas web modernas, optimización digital y gestión de servicios con soporte técnico personalizado directo por WhatsApp.
+          </p>
+
+          <!-- Ubicación discreta solo en el pie de página -->
+          <div class="inline-flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl bg-deepSurface/80 border border-white/10 text-xs text-slate-300">
+            <svg class="w-4 h-4 text-electricCyan shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>Cobertura local en <strong class="text-white">Jalacingo, Ver.</strong> y <strong class="text-white">Teziutlán, Pue.</strong> · Atención digital en todo México</span>
+          </div>
+        </div>
+
+        <!-- HORARIOS (sin '//') -->
+        <div class="lg:col-span-3 space-y-3.5">
+          <h4 class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-electricCyan">HORARIOS</h4>
+          <div class="rounded-2xl bg-deepSurface/70 border border-white/10 p-4 space-y-2.5 text-xs sm:text-sm">
+            <div class="flex items-center justify-between text-slate-400">
+              <span>Lun – Vie</span>
+              <span class="font-mono font-semibold text-white">7:30 – 20:30</span>
+            </div>
+            <div class="flex items-center justify-between text-slate-400 pt-2 border-t border-white/5">
+              <span>Sábado</span>
+              <span class="font-mono font-semibold text-white">8:30 – 19:30</span>
+            </div>
+            <div class="flex items-center justify-between text-slate-400 pt-2 border-t border-white/5">
+              <span>Domingo</span>
+              <span class="font-mono font-semibold text-white">9:00 – 19:30</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTACTO DIRECTO (sin '//') -->
+        <div class="lg:col-span-4 space-y-3.5">
+          <h4 class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-neonGreen">CONTACTO DIRECTO</h4>
+
+          <div class="flex items-center justify-between gap-3 rounded-2xl bg-deepSurface/80 border border-white/10 px-4 py-3">
+            <div>
+              <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-400">WhatsApp</span>
+              <span class="font-mono text-sm sm:text-base font-bold text-white">222 193 9486</span>
+            </div>
+            <button
+              id="copyPhoneBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-electricCyan/20 border border-white/10 hover:border-electricCyan/60 font-mono text-xs font-semibold text-slate-200 hover:text-electricCyan transition-all"
+            >
+              Copiar
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <a
+              id="footerWaLink"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-shimmer inline-flex items-center justify-center py-3 px-3 rounded-xl bg-neonGreen text-voidBg font-display font-bold text-xs sm:text-sm shadow-neon-green hover:brightness-110 transition-all"
+            >
+              WhatsApp
+            </a>
+            <a
+              id="footerFbLink"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center py-3 px-3 rounded-xl bg-[#1877F2]/20 hover:bg-[#1877F2] border border-[#1877F2]/50 text-white font-display font-bold text-xs sm:text-sm transition-all"
+            >
+              Facebook
+            </a>
+            <a
+              id="footerIgLink"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center py-3 px-3 rounded-xl bg-gradient-to-r from-purple-600/25 via-pink-500/25 to-orange-500/25 hover:from-purple-600 hover:via-pink-500 hover:to-orange-500 border border-pink-500/40 text-white font-display font-bold text-xs sm:text-sm transition-all"
+            >
+              Instagram
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Barra inferior con copyright y acceso Admin discreto -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 font-mono">
+        <p>&copy; <span id="currentYear">2026</span> EagleX Tech · Todos los derechos reservados.</p>
+        <div class="flex items-center gap-4">
+          <span class="inline-flex items-center gap-1.5 text-slate-400">
+            <span class="w-1.5 h-1.5 rounded-full bg-neonGreen"></span>
+            EN LÍNEA
+          </span>
+          <button
+            id="openAdminBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.03] hover:bg-white/10 border border-white/10 text-slate-400 hover:text-electricCyan transition-colors"
+            title="Panel de Administrador"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span>Admin</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- BOTÓN FLOTANTE DE WHATSAPP SIEMPRE VISIBLE CON ANILLOS DE PULSO NEÓN  -->
+  <!-- ===================================================================== -->
+  <a
+    id="floatingWaBtn"
+    href="#"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Abrir chat de WhatsApp con EagleX Tech"
+    class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 group flex items-center gap-3"
+  >
+    <span class="hidden sm:inline-block px-3.5 py-2 rounded-xl bg-deepSurface/95 border border-neonGreen/45 font-mono text-xs font-semibold text-white shadow-cyber-panel backdrop-blur-md group-hover:-translate-x-1 transition-transform">
+      Soporte directo 💬
+    </span>
+    <span class="relative w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center">
+      <span class="wa-ring-1 absolute inset-0 rounded-full border-2 border-neonGreen"></span>
+      <span class="wa-ring-2 absolute inset-0 rounded-full border-2 border-electricCyan"></span>
+      <span class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-neonGreen to-emerald-400 text-voidBg flex items-center justify-center shadow-neon-green-lg group-hover:scale-110 active:scale-95 transition-transform">
+        <svg class="w-7 h-7 sm:w-8 sm:h-8 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zm-8.46 18.31h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+        </svg>
+      </span>
+    </span>
+  </a>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE CONFIRMACIÓN DE COTIZACIÓN GUARDADA                          -->
+  <!-- ===================================================================== -->
+  <div id="quoteSuccessModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-voidBg/80 backdrop-blur-md">
+    <div class="relative w-full max-w-lg rounded-3xl cyber-glass border border-neonGreen/50 p-6 sm:p-8 shadow-neon-green-lg card-pop">
+      <button
+        id="closeQuoteModalBtn"
+        type="button"
+        class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-colors"
+        aria-label="Cerrar confirmación"
+      >
+        ✕
+      </button>
+
+      <div class="w-14 h-14 rounded-2xl bg-neonGreen/15 border border-neonGreen/50 flex items-center justify-center text-neonGreen mb-5 shadow-neon-green">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+
+      <span class="font-mono text-xs font-bold tracking-[0.2em] text-neonGreen uppercase">COTIZACIÓN REGISTRADA</span>
+      <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">¡Recibimos tu proyecto!</h3>
+      <p class="text-sm text-slate-300 mt-2">
+        Tu cotización quedó guardada correctamente en nuestro sistema con el siguiente folio:
+      </p>
+
+      <div class="mt-4 rounded-2xl bg-voidBg/90 border border-white/10 p-4 space-y-2.5 text-sm">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
+          <span class="font-mono text-xs text-slate-400">FOLIO</span>
+          <span id="modalQuoteFolio" class="font-mono text-sm font-bold text-electricCyan">EX-2026-0000</span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-slate-400">Proyecto:</span>
+          <span id="modalQuoteProject" class="font-semibold text-white text-right"></span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-slate-400">Giro:</span>
+          <span id="modalQuoteGiro" class="font-semibold text-neonPurple text-right"></span>
+        </div>
+        <div class="pt-1">
+          <span class="text-slate-400 block mb-1.5">Módulos incluidos:</span>
+          <div id="modalQuoteModules" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-3">
+        <a
+          id="modalQuoteWaFollowBtn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-shimmer flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-neonGreen text-voidBg font-display font-bold text-sm shadow-neon-green"
+        >
+          <span>Dar seguimiento por WhatsApp</span>
+        </a>
+        <button
+          id="modalQuoteDoneBtn"
+          type="button"
+          class="py-3.5 px-5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 font-display font-semibold text-sm text-slate-200 transition-colors"
+        >
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE ACCESO Y PANEL DE ADMINISTRADOR                              -->
+  <!-- ===================================================================== -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-voidBg/85 backdrop-blur-lg">
+    <div class="relative w-full max-w-4xl max-h-[90vh] flex flex-col rounded-3xl cyber-glass border border-electricCyan/35 shadow-cyber-panel overflow-hidden card-pop">
+
+      <!-- Cabecera del Modal Admin -->
+      <div class="flex items-center justify-between gap-4 px-5 sm:px-7 py-4 bg-voidBg/90 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-electricCyan/15 border border-electricCyan/40 flex items-center justify-center text-electricCyan">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-white">Panel de Administrador</h3>
+            <p class="font-mono text-[11px] text-slate-400">Gestión de cotizaciones y giros sugeridos</p>
+          </div>
+        </div>
+        <button
+          id="closeAdminModalBtn"
+          type="button"
+          class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-colors"
+          aria-label="Cerrar panel de administrador"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Pantalla de PIN -->
+      <div id="adminLoginView" class="p-6 sm:p-10 max-w-md mx-auto w-full text-center space-y-5">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-neonPurple/15 border border-neonPurple/40 flex items-center justify-center text-neonPurple">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </div>
+        <div>
+          <h4 class="font-display text-2xl font-bold text-white">Acceso Protegido</h4>
+          <p class="text-sm text-slate-400 mt-1">Ingresa tu PIN de administrador para consultar registros.</p>
+        </div>
+        <form id="adminPinForm" class="space-y-3">
+          <input
+            id="adminPinInput"
+            type="password"
+            inputmode="numeric"
+            maxlength="8"
+            placeholder="Ingresa PIN"
+            class="w-full text-center tracking-[0.4em] font-mono text-lg px-4 py-3.5 rounded-2xl bg-voidBg border border-white/15 focus:border-electricCyan focus:ring-2 focus:ring-electricCyan/25 text-white outline-none"
+          />
+          <p id="adminPinError" class="hidden text-xs font-semibold text-rose-400">PIN incorrecto. Intenta nuevamente.</p>
+          <button
+            type="submit"
+            class="btn-shimmer w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-electricCyan to-vibrantBlue text-voidBg font-display font-bold text-sm sm:text-base shadow-neon-cyan"
+          >
+            Ingresar al Panel
+          </button>
+        </form>
+        <p class="font-mono text-[11px] text-slate-500">
+          PIN de acceso por defecto: <span class="text-slate-300 font-semibold">2026</span>
+        </p>
+      </div>
+
+      <!-- Pantalla del Dashboard Admin (2 Pestañas) -->
+      <div id="adminDashboardView" class="hidden flex-1 flex flex-col min-h-0">
+        <!-- Pestañas -->
+        <div class="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-7 py-3.5 bg-deepSurface/80 border-b border-white/10">
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              data-admin-tab="quotes"
+              class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all"
+            >
+              Cotizaciones Recibidas <span id="adminQuotesBadge" class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] bg-white/10">0</span>
+            </button>
+            <button
+              type="button"
+              data-admin-tab="requests"
+              class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all"
+            >
+              Solicitudes de Tipo de Negocio <span id="adminRequestsBadge" class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] bg-white/10">0</span>
+            </button>
+          </div>
+          <span id="adminSyncStatus" class="font-mono text-[11px] text-neonGreen inline-flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-neonGreen animate-pulse"></span>
+            Sincronizado
+          </span>
+        </div>
+
+        <!-- Contenido scrollable -->
+        <div class="flex-1 overflow-y-auto p-5 sm:p-7 space-y-4">
+          <div id="adminQuotesTab" class="space-y-4"></div>
+          <div id="adminRequestsTab" class="hidden space-y-4"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast flotante elegante (sin alert) -->
+  <div
+    id="toastNotice"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-deepSurface/95 border border-neonGreen/60 font-mono text-xs sm:text-sm font-bold text-neonGreen shadow-neon-green opacity-0 pointer-events-none translate-y-4 transition-all duration-300 text-center max-w-[90vw]"
+  >
+    Notificación
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MÓDULO JAVASCRIPT PRINCIPAL (SPA, CANVAS, TILT, COTIZADOR Y NUBE)     -->
+  <!-- ===================================================================== -->
+
+  <!-- Carrito de Cuentas Premium -->
+  <button type="button" id="cartOpen" aria-haspopup="dialog" aria-controls="streamCart">
+    <span aria-hidden="true">🛒</span> Carrito <span id="cartCount" aria-live="polite">0</span>
+  </button>
+  <dialog id="streamCart" aria-labelledby="cartTitle">
+    <div class="cart-layout">
+      <header class="cart-header">
+        <h2 id="cartTitle">Tu carrito</h2>
+        <form method="dialog"><button class="cart-control" autofocus>Cerrar</button></form>
+      </header>
+      <div class="cart-items">
+        <p id="cartEmpty">Tu carrito está vacío.</p>
+        <ul id="cartList"></ul>
+      </div>
+      <footer class="cart-summary">
+        <dl aria-live="polite">
+          <div><dt>Subtotal</dt><dd id="cartSubtotal"></dd></div>
+          <div class="cart-savings"><dt id="cartDiscountLabel">Descuento 0%</dt><dd id="cartDiscount"></dd></div>
+          <div class="cart-total"><dt>Total a pagar</dt><dd id="cartTotal"></dd></div>
+        </dl>
+        <p id="cartNudge"></p>
+        <a id="cartCheckout" target="_blank" rel="noopener noreferrer" aria-disabled="true">Solicitar compra</a>
+      </footer>
+    </div>
+  </dialog>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    (() => {
+      'use strict';
+
+      try {
+        /* -------------------------------------------------------------------
+         * 1. CONFIGURACIÓN DE CONTACTO Y UTILIDADES
+         * ------------------------------------------------------------------- */
+        const CONTACT = {
+          whatsappPhone: '522221939486',
+          whatsappDisplay: '222 193 9486',
+          facebookUrl: 'https://www.facebook.com/profile.php?id=61586082316748',
+          instagramUrl: 'https://www.instagram.com/eaglex_tech',
+          adminPin: '2026',
+        };
+
+        function buildWaUrl(message) {
+          return `https://wa.me/${CONTACT.whatsappPhone}?text=${encodeURIComponent(message)}`;
+        }
+
+        function escapeHtml(str) {
+          return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function formatDateTime(ts) {
+          try {
+            return new Intl.DateTimeFormat('es-MX', {
+              dateStyle: 'medium',
+              timeStyle: 'short',
+            }).format(new Date(ts));
+          } catch {
+            return '';
+          }
+        }
+
+        // Configurar enlaces de contacto globales
+        const generalWaHref = buildWaUrl('Hola EagleX Tech! Vengo de tu página web y quiero información sobre tus servicios digitales.');
+        const navWaBtn = document.getElementById('navWaBtn');
+        const footerWaLink = document.getElementById('footerWaLink');
+        const footerFbLink = document.getElementById('footerFbLink');
+        const footerIgLink = document.getElementById('footerIgLink');
+        const floatingWaBtn = document.getElementById('floatingWaBtn');
+        const emptySearchWaBtn = document.getElementById('emptySearchWaBtn');
+
+        if (navWaBtn) navWaBtn.href = generalWaHref;
+        if (footerWaLink) footerWaLink.href = generalWaHref;
+        if (floatingWaBtn) floatingWaBtn.href = generalWaHref;
+        if (footerFbLink) footerFbLink.href = CONTACT.facebookUrl;
+        if (footerIgLink) footerIgLink.href = CONTACT.instagramUrl;
+        if (emptySearchWaBtn) {
+          emptySearchWaBtn.href = buildWaUrl('Hola EagleX Tech! Busco una plataforma o licencia que no encontré en el catálogo, ¿la manejas?');
+        }
+
+        const yearEl = document.getElementById('currentYear');
+        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+        /* -------------------------------------------------------------------
+         * 2. TOAST DE NOTIFICACIÓN
+         * ------------------------------------------------------------------- */
+        const toastNotice = document.getElementById('toastNotice');
+        let toastTimer = null;
+
+        function showToast(text, isError = false) {
+          if (!toastNotice) return;
+          toastNotice.textContent = text;
+          toastNotice.classList.toggle('text-neonGreen', !isError);
+          toastNotice.classList.toggle('border-neonGreen/60', !isError);
+          toastNotice.classList.toggle('text-rose-400', isError);
+          toastNotice.classList.toggle('border-rose-500/60', isError);
+          toastNotice.classList.remove('opacity-0', 'translate-y-4');
+          toastNotice.classList.add('opacity-100', 'translate-y-0');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toastNotice.classList.add('opacity-0', 'translate-y-4');
+            toastNotice.classList.remove('opacity-100', 'translate-y-0');
+          }, 2800);
+        }
+
+        /* -------------------------------------------------------------------
+         * 3. ESTADO GLOBAL Y CAPA DE DATOS EN LA NUBE (FIRESTORE)
+         * ------------------------------------------------------------------- */
+        const BASE_BUSINESS_TYPES = [
+          { id: 'fonda', label: 'Fonda / Restaurante', icon: '🍽️', desc: 'Menú digital y pedidos' },
+          { id: 'tienda', label: 'Tienda / Catálogo', icon: '🛍️', desc: 'Productos con precios' },
+          { id: 'estetica', label: 'Estética / Barbería', icon: '✂️', desc: 'Servicios y citas' },
+          { id: 'consultorio', label: 'Consultorio / Servicios', icon: '💼', desc: 'Perfil profesional' },
+          { id: 'personalizado', label: 'Negocio Personalizado', icon: '🚀', desc: 'Proyecto a medida' },
+          { id: 'otro', label: 'Otro', icon: '✨', desc: 'Propón tu giro de negocio' },
+        ];
+
+        const WEB_MODULES = [
+          { id: 'menu', label: 'Menú o Catálogo Digital', icon: '📋' },
+          { id: 'maps', label: 'Ubicación en Google Maps', icon: '📍' },
+          { id: 'whatsapp', label: 'Botón de WhatsApp Directo', icon: '💬' },
+          { id: 'galeria', label: 'Galería de Fotos y Trabajos', icon: '📸' },
+          { id: 'citas', label: 'Sistema de Citas o Reservas', icon: '📅' },
+          { id: 'carrito', label: 'Carrito de Pedidos Online', icon: '🛒' },
+          { id: 'contacto', label: 'Formulario de Contacto y Cotizaciones', icon: '📝' },
+          { id: 'redes', label: 'Enlaces a Redes Sociales', icon: '🌐' },
+          { id: 'seo', label: 'Optimización SEO en Google', icon: '⚡' },
+          { id: 'animaciones', label: 'Diseño Oscuro / Animaciones Pro', icon: '✨' },
+        ];
+
+        // Estado en memoria sincronizado en tiempo real con la nube
+        const appData = {
+          quotes: [],
+          businessRequests: [],
+          customBusinessTypes: [],
+          cloudReady: false,
+          db: null,
+          user: null,
+          appId: typeof __app_id !== 'undefined' ? __app_id : 'eaglex-tech-app',
+        };
+
+        async function initCloudStorage() {
+          const adminSyncStatus = document.getElementById('adminSyncStatus');
+          try {
+            if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+              if (adminSyncStatus) {
+                adminSyncStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-electricCyan"></span> Modo Sesión Activa`;
+              }
+              return;
+            }
+
+            const config = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+            const fbApp = initializeApp(config);
+            const auth = getAuth(fbApp);
+            const db = getFirestore(fbApp);
+
+            // Autenticación obligatoria antes de cualquier lectura/escritura
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+              const cred = await signInWithCustomToken(auth, __initial_auth_token);
+              appData.user = cred.user;
+            } else {
+              const cred = await signInAnonymously(auth);
+              appData.user = cred.user;
+            }
+
+            if (!appData.user) return;
+            appData.db = db;
+            appData.cloudReady = true;
+
+            // Suscripción en tiempo real a Cotizaciones (sin consultas compuestas)
+            const quotesRef = collection(db, 'artifacts', appData.appId, 'public', 'data', 'quotes');
+            onSnapshot(
+              quotesRef,
+              (snapshot) => {
+                const items = [];
+                snapshot.forEach((d) => items.push({ id: d.id, ...d.data() }));
+                items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                appData.quotes = items;
+                renderAdminPanel();
+              },
+              (err) => {
+                console.error('Error sincronizando cotizaciones:', err);
+              }
+            );
+
+            // Suscripción en tiempo real a Solicitudes de Tipo de Negocio
+            const reqRef = collection(db, 'artifacts', appData.appId, 'public', 'data', 'business_requests');
+            onSnapshot(
+              reqRef,
+              (snapshot) => {
+                const items = [];
+                snapshot.forEach((d) => items.push({ id: d.id, ...d.data() }));
+                items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                appData.businessRequests = items;
+                renderAdminPanel();
+              },
+              (err) => {
+                console.error('Error sincronizando solicitudes:', err);
+              }
+            );
+
+            // Suscripción en tiempo real a Tipos de Negocio aprobados por Admin
+            const customRef = collection(db, 'artifacts', appData.appId, 'public', 'data', 'custom_business_types');
+            onSnapshot(
+              customRef,
+              (snapshot) => {
+                const items = [];
+                snapshot.forEach((d) => items.push({ id: d.id, ...d.data() }));
+                items.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+                appData.customBusinessTypes = items;
+                renderBusinessTypes();
+                renderGiroDropdown();
+              },
+              (err) => {
+                console.error('Error sincronizando giros personalizados:', err);
+              }
+            );
+
+          } catch (err) {
+            console.error('Inicialización en la nube no disponible, continuando en sesión activa:', err);
+            if (adminSyncStatus) {
+              adminSyncStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-electricCyan"></span> Sesión Activa`;
+            }
+          }
+        }
+
+        async function saveQuoteRecord(record) {
+          if (appData.cloudReady && appData.db && appData.user) {
+            const quotesRef = collection(appData.db, 'artifacts', appData.appId, 'public', 'data', 'quotes');
+            await addDoc(quotesRef, record);
+          } else {
+            appData.quotes.unshift({ id: 'local_' + Date.now(), ...record });
+            renderAdminPanel();
+          }
+        }
+
+        async function saveBusinessRequestRecord(name) {
+          const record = {
+            name,
+            status: 'pending',
+            createdAt: Date.now(),
+          };
+          if (appData.cloudReady && appData.db && appData.user) {
+            const reqRef = collection(appData.db, 'artifacts', appData.appId, 'public', 'data', 'business_requests');
+            await addDoc(reqRef, record);
+          } else {
+            appData.businessRequests.unshift({ id: 'req_' + Date.now(), ...record });
+            renderAdminPanel();
+          }
+        }
+
+        async function toggleQuoteStatus(quoteId, currentStatus) {
+          const nextStatus = currentStatus === 'Atendida' ? 'Pendiente' : 'Atendida';
+          if (appData.cloudReady && appData.db && appData.user) {
+            const ref = doc(appData.db, 'artifacts', appData.appId, 'public', 'data', 'quotes', quoteId);
+            await updateDoc(ref, { status: nextStatus });
+          } else {
+            const target = appData.quotes.find((q) => q.id === quoteId);
+            if (target) target.status = nextStatus;
+            renderAdminPanel();
+          }
+          showToast(`Estado actualizado a ${nextStatus}`);
+        }
+
+        async function removeQuoteRecord(quoteId) {
+          if (appData.cloudReady && appData.db && appData.user) {
+            const ref = doc(appData.db, 'artifacts', appData.appId, 'public', 'data', 'quotes', quoteId);
+            await deleteDoc(ref);
+          } else {
+            appData.quotes = appData.quotes.filter((q) => q.id !== quoteId);
+            renderAdminPanel();
+          }
+          showToast('Cotización eliminada');
+        }
+
+        async function approveBusinessRequest(reqId, reqName) {
+          const cleanLabel = reqName.trim();
+          const alreadyExists = getAllBusinessTypes().some(
+            (t) => t.label.toLowerCase() === cleanLabel.toLowerCase()
+          );
+
+          if (appData.cloudReady && appData.db && appData.user) {
+            if (!alreadyExists) {
+              const customRef = collection(appData.db, 'artifacts', appData.appId, 'public', 'data', 'custom_business_types');
+              await addDoc(customRef, {
+                label: cleanLabel,
+                desc: 'Giro aprobado por EagleX Tech',
+                icon: '🌟',
+                createdAt: Date.now(),
+              });
+            }
+            const reqDocRef = doc(appData.db, 'artifacts', appData.appId, 'public', 'data', 'business_requests', reqId);
+            await deleteDoc(reqDocRef);
+          } else {
+            if (!alreadyExists) {
+              appData.customBusinessTypes.push({
+                id: 'custom_' + Date.now(),
+                label: cleanLabel,
+                desc: 'Giro aprobado por EagleX Tech',
+                icon: '🌟',
+                createdAt: Date.now(),
+              });
+            }
+            appData.businessRequests = appData.businessRequests.filter((r) => r.id !== reqId);
+            renderBusinessTypes();
+            renderGiroDropdown();
+            renderAdminPanel();
+          }
+          showToast(`"${cleanLabel}" agregado a Tipos de Negocio`);
+        }
+
+        async function discardBusinessRequest(reqId) {
+          if (appData.cloudReady && appData.db && appData.user) {
+            const reqDocRef = doc(appData.db, 'artifacts', appData.appId, 'public', 'data', 'business_requests', reqId);
+            await deleteDoc(reqDocRef);
+          } else {
+            appData.businessRequests = appData.businessRequests.filter((r) => r.id !== reqId);
+            renderAdminPanel();
+          }
+          showToast('Solicitud descartada');
+        }
+
+        /* -------------------------------------------------------------------
+         * 4. NAVEGACIÓN SPA DE 3 VISTAS CON TRANSICIÓN SUAVE
+         * ------------------------------------------------------------------- */
+        const views = {
+          home: document.getElementById('view-home'),
+          catalog: document.getElementById('view-catalog'),
+          web: document.getElementById('view-web'),
+        };
+
+        const desktopTabs = document.querySelectorAll('.nav-tab');
+        const mobileTabs = document.querySelectorAll('.nav-tab-mobile');
+
+        function setView(viewName) {
+          if (!views[viewName]) return;
+
+          Object.keys(views).forEach((key) => {
+            const el = views[key];
+            if (!el) return;
+            if (key === viewName) {
+              el.classList.add('active-view');
+            } else {
+              el.classList.remove('active-view');
+            }
+          });
+
+          // Actualizar pestañas escritorio
+          desktopTabs.forEach((tab) => {
+            const active = tab.getAttribute('data-nav-view') === viewName;
+            if (active) {
+              tab.classList.add('bg-gradient-to-r', 'from-neonGreen/20', 'via-electricCyan/20', 'to-neonPurple/25', 'text-white', 'border', 'border-electricCyan/45', 'shadow-neon-cyan');
+              tab.classList.remove('text-slate-400', 'hover:text-white');
+            } else {
+              tab.classList.remove('bg-gradient-to-r', 'from-neonGreen/20', 'via-electricCyan/20', 'to-neonPurple/25', 'text-white', 'border', 'border-electricCyan/45', 'shadow-neon-cyan');
+              tab.classList.add('text-slate-400', 'hover:text-white');
+            }
+          });
+
+          // Actualizar pestañas móvil
+          mobileTabs.forEach((tab) => {
+            const active = tab.getAttribute('data-nav-view') === viewName;
+            if (active) {
+              tab.classList.add('bg-gradient-to-r', 'from-electricCyan/25', 'to-neonPurple/30', 'text-white', 'border', 'border-electricCyan/50');
+              tab.classList.remove('text-slate-400');
+            } else {
+              tab.classList.remove('bg-gradient-to-r', 'from-electricCyan/25', 'to-neonPurple/30', 'text-white', 'border', 'border-electricCyan/50');
+              tab.classList.add('text-slate-400');
+            }
+          });
+
+          toggleMobileMenu(true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('[data-nav-view]').forEach((trigger) => {
+          trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const target = trigger.getAttribute('data-nav-view');
+            if (target) setView(target);
+          });
+
+          if (trigger.classList.contains('decision-card')) {
+            trigger.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                const target = trigger.getAttribute('data-nav-view');
+                if (target) setView(target);
+              }
+            });
+          }
+        });
+
+        /* -------------------------------------------------------------------
+         * 5. MENÚ HAMBURGUESA ANIMADO MÓVIL
+         * ------------------------------------------------------------------- */
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const hamburgerLines = document.querySelectorAll('#hamburgerLines span');
+
+        function toggleMobileMenu(forceClose = false) {
+          if (!mobileMenu || !mobileMenuBtn) return;
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          const shouldClose = forceClose || isOpen;
+
+          if (shouldClose) {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            if (hamburgerLines.length === 3) {
+              hamburgerLines[0].style.transform = '';
+              hamburgerLines[1].style.opacity = '1';
+              hamburgerLines[2].style.transform = '';
+            }
+          } else {
+            mobileMenu.classList.remove('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'true');
+            if (hamburgerLines.length === 3) {
+              hamburgerLines[0].style.transform = 'translateY(8px) rotate(45deg)';
+              hamburgerLines[1].style.opacity = '0';
+              hamburgerLines[2].style.transform = 'translateY(-8px) rotate(-45deg)';
+            }
+          }
+        }
+
+        mobileMenuBtn?.addEventListener('click', () => toggleMobileMenu(false));
+
+        /* -------------------------------------------------------------------
+         * 6. ACORDEÓN DE PREGUNTAS FRECUENTES (SEPARADO EN CADA VISTA)
+         * ------------------------------------------------------------------- */
+        document.querySelectorAll('.faq-group').forEach((group) => {
+          const items = group.querySelectorAll('.faq-item');
+          items.forEach((item) => {
+            const trigger = item.querySelector('.faq-trigger');
+            if (!trigger) return;
+            trigger.addEventListener('click', () => {
+              const isOpen = item.getAttribute('data-open') === 'true';
+              items.forEach((other) => {
+                other.setAttribute('data-open', 'false');
+                const btn = other.querySelector('.faq-trigger');
+                if (btn) btn.setAttribute('aria-expanded', 'false');
+              });
+              if (!isOpen) {
+                item.setAttribute('data-open', 'true');
+                trigger.setAttribute('aria-expanded', 'true');
+              }
+            });
+          });
+        });
+
+        /* -------------------------------------------------------------------
+         * 7. VISTA 2: CATÁLOGO DE CUENTAS PREMIUM (15 TARJETAS + 17 CHIPS)
+         * ------------------------------------------------------------------- */
+        const CATALOG_ITEMS = [
+          {
+            name: 'Netflix',
+            category: 'streaming',
+            price: '$90',
+            detail: '1 Mes · 1 Perfil',
+            accentBorder: 'hover:border-red-500/75',
+            iconBg: 'bg-red-600/15 border-red-500/40',
+            tag: 'Streaming',
+            tagColor: 'text-red-300 bg-red-500/15 border-red-500/35',
+            svg: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><path d="M8 4h4.8l6.4 16.3V4H24v24h-4.7L12.8 11.4V28H8V4z" fill="#E50914"/><path d="M8 4h4.8l6.5 24H14.5L8 4z" fill="#FF3B47" opacity="0.9"/></svg>`,
+          },
+          {
+            name: 'Disney+',
+            category: 'streaming',
+            price: '$70',
+            detail: '1 Mes · 1 Perfil',
+            accentBorder: 'hover:border-blue-400/75',
+            iconBg: 'bg-blue-600/15 border-blue-400/40',
+            tag: 'Streaming',
+            tagColor: 'text-blue-300 bg-blue-500/15 border-blue-400/35',
+            svg: `<svg class="w-8 h-8" viewBox="0 0 36 36" fill="none"><path d="M5 17C9.5 9.5 23.5 8.5 31 15.5" stroke="#00f0ff" stroke-width="2.4" stroke-linecap="round"/><text x="6.5" y="27" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14">D+</text></svg>`,
+          },
+          {
+            name: 'Prime Video',
+            category: 'streaming',
+            price: '$60',
+            detail: '1 Mes · 1 Perfil',
+            accentBorder: 'hover:border-electricCyan/75',
+            iconBg: 'bg-cyan-500/15 border-cyan-400/40',
+            tag: 'Streaming',
+            tagColor: 'text-cyan-200 bg-cyan-500/15 border-cyan-400/35',
+            svg: `<svg class="w-8 h-8" viewBox="0 0 36 36" fill="none"><polygon points="14,9 26,16 14,23" fill="#00A8E1"/><path d="M8 26.5C13.5 30.2 22.5 30.2 28 26.5" stroke="#00f0ff" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+          },
+          {
+            name: 'HBO Max',
+            category: 'streaming',
+            price: '$60',
+            detail: '1 Mes · 1 Perfil',
+            accentBorder: 'hover:border-neonPurple/80',
+            iconBg: 'bg-purple-600/20 border-purple-400/45',
+            tag: 'Streaming',
+            tagColor: 'text-purple-200 bg-purple-500/20 border-purple-400/35',
+            svg: `<svg class="w-9 h-9" viewBox="0 0 40 40" fill="none"><rect x="4" y="10" width="32" height="20" rx="6" fill="#7C3AED" fill-opacity="0.4"/><text x="7" y="24.5" fill="#F3E8FF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11.5">MAX</text></svg>`,
+          },
+          {
+            name: 'Crunchyroll',
+            category: 'streaming',
+            price: '$60',
+            detail: '1 Mes · Anime sin anuncios',
+            accentBorder: 'hover:border-orange-400/75',
+            iconBg: 'bg-orange-500/15 border-orange-400/40',
+            tag: 'Anime',
+            tagColor: 'text-orange-300 bg-orange-500/15 border-orange-400/35',
+            svg: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" fill="#F47521"/><circle cx="17.5" cy="16" r="7.5" fill="#0a0f1e"/><circle cx="19" cy="16" r="5" fill="#F47521"/><circle cx="20.5" cy="14" r="2.2" fill="#0a0f1e"/></svg>`,
+          },
+          {
+            name: 'Paramount+',
+            category: 'streaming',
+            price: '$60',
+            detail: '1 Mes · 1 Perfil',
+            accentBorder: 'hover:border-sky-400/75',
+            iconBg: 'bg-sky-600/20 border-sky-400/40',
+            tag: 'Streaming',
+            tagColor: 'text-sky-300 bg-sky-500/15 border-sky-400/35',
+            svg: `<svg class="w-8 h-8" viewBox="0 0 36 36" fill="none"><path d="M18 9L28 26H8L18 9Z" fill="#2563EB"/><path d="M18 9L22.5 17L19 16L18 18.5L16.5 16L13.5 17L18 9Z" fill="#FFFFFF"/><circle cx="18" cy="5.5" r="1.3" fill="#00f0ff"/></svg>`,
+          },
+          {
+            name: 'ViX Premium',
+            category: 'streaming',
+            price: '$60',
+            detail: '1 Mes · Deportes y series',
+            accentBorder: 'hover:border-amber-400/75',
+            iconBg: 'bg-orange-600/20 border-orange-500/40',
+            tag: 'Deportes y TV',
+            tagColor: 'text-amber-300 bg-amber-500/15 border-amber-400/35',
+            svg: `<svg class="w-9 h-9" viewBox="0 0 40 40" fill="none"><rect x="4" y="9" width="32" height="22" rx="7" fill="#FF5A00"/><text x="9" y="25" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13">ViX+</text></svg>`,
+          },
+          {
+            name: 'Apple TV+',
+            category: 'streaming',
+            price: '$60',
+            detail: '1 Mes · Calidad 4K',
+            accentBorder: 'hover:border-slate-300/75',
+            iconBg: 'bg-white/10 border-white/25',
+            tag: 'Streaming 4K',
+            tagColor: 'text-slate-200 bg-slate-400/15 border-slate-400/35',
+            svg: `<svg class="w-8 h-8" viewBox="0 0 36 36" fill="none"><rect x="4" y="8" width="28" height="20" rx="6" fill="#04060d" stroke="#E2E8F0" stroke-width="1.5"/><text x="9.5" y="22.5" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11.5">tv+</text></svg>`,
+          },
+          {
+            name: 'Spotify',
+            category: 'streaming',
+            price: '$50',
+            detail: '1 Mes · Música sin anuncios',
+            accentBorder: 'hover:border-neonGreen/80',
+            iconBg: 'bg-emerald-500/20 border-neonGreen/45',
+            tag: 'Música',
+            tagColor: 'text-neonGreen bg-emerald-500/15 border-neonGreen/35',
+            svg: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="13" fill="#1DB954"/><path d="M9.5 13.2C14 11.9 19.6 12.2 23.2 14.3" stroke="#04060d" stroke-width="2.2" stroke-linecap="round"/><path d="M10.6 17.3C14.3 16.3 18.8 16.6 21.8 18.4" stroke="#04060d" stroke-width="2" stroke-linecap="round"/><path d="M11.8 21.2C14.7 20.5 18 20.8 20.4 22.1" stroke="#04060d" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+          },
+          {
+            name: 'Canva Pro',
+            category: 'software',
+            price: '$50',
+            detail: '1 Mes · Diseño Pro',
+            accentBorder: 'hover:border-fuchsia-400/80',
+            iconBg: 'bg-gradient-to-br from-cyan-500/25 to-pink-500/25 border-fuchsia-400/45',
+            tag: 'Diseño Pro',
+            tagColor: 'text-fuchsia-300 bg-fuchsia-500/15 border-fuchsia-400/35',
+            svg: `<svg class="w-8 h-8" viewBox="0 0 36 36" fill="none"><defs><linearGradient id="gCanva2" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#00f0ff"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><circle cx="18" cy="18" r="13" fill="url(#gCanva2)"/><text x="11.5" y="23.5" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16">C</text></svg>`,
+          },
+          {
+            name: 'Gemini',
+            category: 'software',
+            price: '$60',
+            detail: '1 Mes · IA Avanzada',
+            accentBorder: 'hover:border-electricCyan/80',
+            iconBg: 'bg-indigo-500/20 border-electricCyan/45',
+            tag: 'IA Avanzada',
+            tagColor: 'text-cyan-200 bg-indigo-500/20 border-electricCyan/35',
+            svg: `<svg class="w-8 h-8" viewBox="0 0 36 36" fill="none"><defs><linearGradient id="gGem2" x1="6" y1="6" x2="30" y2="30"><stop stop-color="#00f0ff"/><stop offset="0.5" stop-color="#a855f7"/><stop offset="1" stop-color="#00ff88"/></linearGradient></defs><path d="M18 4C18.8 12.2 23.8 17.2 32 18C23.8 18.8 18.8 23.8 18 32C17.2 23.8 12.2 18.8 4 18C12.2 17.2 17.2 12.2 18 4Z" fill="url(#gGem2)"/></svg>`,
+          },
+          {
+            name: 'Universal+',
+            category: 'streaming',
+            price: '$50',
+            detail: '1 Mes · Series y cine',
+            accentBorder: 'hover:border-teal-400/75',
+            iconBg: 'bg-teal-500/15 border-teal-400/40',
+            tag: 'Streaming',
+            tagColor: 'text-teal-300 bg-teal-500/15 border-teal-400/35',
+            svg: `<svg class="w-8 h-8" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="11" stroke="#38bdf8" stroke-width="2"/><ellipse cx="18" cy="18" rx="15" ry="5.5" transform="rotate(-18 18 18)" stroke="#00ff88" stroke-width="2"/><text x="12.5" y="21.5" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11">U+</text></svg>`,
+          },
+          {
+            name: 'YouTube Premium',
+            category: 'streaming',
+            price: '$50',
+            detail: '1 Mes · Sin anuncios + Music',
+            accentBorder: 'hover:border-rose-500/75',
+            iconBg: 'bg-rose-600/15 border-rose-500/40',
+            tag: 'Video + Music',
+            tagColor: 'text-rose-300 bg-rose-500/15 border-rose-500/35',
+            svg: `<svg class="w-8 h-8" viewBox="0 0 36 36" fill="none"><rect x="4" y="9" width="28" height="18" rx="5.5" fill="#FF0000"/><polygon points="15,13.5 23.5,18 15,22.5" fill="#FFFFFF"/></svg>`,
+          },
+          {
+            name: 'Windows',
+            category: 'software',
+            price: '$250',
+            detail: 'Licencia Digital',
+            accentBorder: 'hover:border-skyElectric/80',
+            iconBg: 'bg-sky-500/15 border-skyElectric/40',
+            tag: 'Licencia PC',
+            tagColor: 'text-sky-300 bg-sky-500/15 border-skyElectric/35',
+            svg: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="11" height="11" rx="2" fill="#00A4EF"/><rect x="17" y="4" width="11" height="11" rx="2" fill="#7FBA00"/><rect x="4" y="17" width="11" height="11" rx="2" fill="#F25022"/><rect x="17" y="17" width="11" height="11" rx="2" fill="#FFB900"/></svg>`,
+          },
+          {
+            name: 'Office 2021',
+            category: 'software',
+            price: '$350',
+            detail: 'Licencia Digital',
+            accentBorder: 'hover:border-orange-500/80',
+            iconBg: 'bg-orange-600/20 border-orange-500/45',
+            tag: 'Licencia PC',
+            tagColor: 'text-orange-300 bg-orange-500/15 border-orange-500/35',
+            svg: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><path d="M7 8.5L19.5 4L26 6.2V25.8L19.5 28L7 23.5L19.5 25V9L11.5 11.2V21L7 23.5V8.5Z" fill="#EA3E23"/></svg>`,
+          },
+        ];
+
+        const ON_DEMAND_ITEMS = [
+          { name: 'Xbox Game Pass Ultimate', icon: '🎮' },
+          { name: 'IPTV', icon: '📺' },
+          { name: 'Flujo TV', icon: '📡' },
+          { name: 'Magis TV', icon: '🔥' },
+          { name: 'CapCut', icon: '✂️' },
+          { name: 'DAZN', icon: '🥊' },
+          { name: 'UFC', icon: '🏆' },
+          { name: 'Claro video', icon: '🎬' },
+          { name: 'DIRECTV GO', icon: '🛰️' },
+          { name: 'Rakuten Viki', icon: '💜' },
+          { name: 'Plex', icon: '▶️' },
+          { name: 'Deezer', icon: '🎵' },
+          { name: 'MUBI', icon: '🎞️' },
+          { name: 'Shadowz', icon: '👻' },
+          { name: 'McAfee', icon: '🛡️' },
+          { name: 'Avast', icon: '🔒' },
+          { name: 'Avira', icon: '☂️' },
+        ];
+
+        const catalogGrid = document.getElementById('catalogGrid');
+        const mainCatalogWrapper = document.getElementById('mainCatalogWrapper');
+        const onDemandSection = document.getElementById('onDemandSection');
+        const onDemandChipsGrid = document.getElementById('onDemandChipsGrid');
+        const chipsCountBadge = document.getElementById('chipsCountBadge');
+        const catalogEmptyState = document.getElementById('catalogEmptyState');
+        const catalogSearchInput = document.getElementById('catalogSearchInput');
+        const catFilterBtns = document.querySelectorAll('.cat-filter-btn');
+
+        // Carrito de streaming. Los importes se calculan en centavos enteros.
+        // Para usar un número distinto del contacto general, sustituye la línea
+        // siguiente por: const cartWhatsAppPhone = '5210000000000';
+        const cartWhatsAppPhone = CONTACT.whatsappPhone;
+        const cartProducts = new Map(
+          CATALOG_ITEMS.filter((item) => item.category === 'streaming').map((item) => [
+            item.name,
+            Math.round(Number(item.price.slice(1)) * 100),
+          ])
+        );
+        const cart = new Map();
+        const cartDialog = document.getElementById('streamCart');
+        const cartList = document.getElementById('cartList');
+        const cartCheckout = document.getElementById('cartCheckout');
+        const cartCurrency = new Intl.NumberFormat('es-MX', {
+          style: 'currency',
+          currency: 'MXN',
+        });
+
+        function cartMoney(cents) {
+          return cartCurrency.format(cents / 100);
+        }
+
+        function getCartTotals() {
+          let count = 0;
+          let subtotal = 0;
+          for (const [name, quantity] of cart) {
+            count += quantity;
+            subtotal += cartProducts.get(name) * quantity;
+          }
+          const percent = count >= 3 ? 20 : count === 2 ? 10 : 0;
+          const discount = Math.round(subtotal * percent / 100);
+          return { count, subtotal, percent, discount, total: subtotal - discount };
+        }
+
+        function renderCart() {
+          const { count, subtotal, percent, discount, total } = getCartTotals();
+          document.getElementById('cartCount').textContent = count;
+          document.getElementById('cartEmpty').hidden = count > 0;
+          document.getElementById('cartSubtotal').textContent = cartMoney(subtotal) + ' MXN';
+          document.getElementById('cartDiscountLabel').textContent = 'Descuento ' + percent + '%';
+          document.getElementById('cartDiscount').textContent = (discount ? '−' : '') + cartMoney(discount);
+          document.getElementById('cartTotal').textContent = cartMoney(total) + ' MXN';
+          const nudges = [
+            'Obtén 10% de descuento con 2 artículos y 20% con 3 o más.',
+            '¡Agrega 1 artículo más y obtén 10% de descuento en tu total!',
+            '¡Agrega 1 artículo más y obtén 20% de descuento en tu total!',
+            'Ya tienes el 20% de descuento en tu total.',
+          ];
+          document.getElementById('cartNudge').textContent = nudges[Math.min(count, 3)];
+
+          cartList.innerHTML = Array.from(cart, ([name, quantity]) => {
+            const label = escapeHtml(name);
+            return `
+              <li class="cart-row">
+                <strong>${label}</strong>
+                <p class="cart-unit">${cartMoney(cartProducts.get(name))} MXN por unidad</p>
+                <div class="cart-controls">
+                  <button type="button" class="cart-control" data-cart-product="${label}" data-cart-action="minus" aria-label="Disminuir cantidad de ${label}">−</button>
+                  <span aria-label="Cantidad: ${quantity}">${quantity}</span>
+                  <button type="button" class="cart-control" data-cart-product="${label}" data-cart-action="plus" aria-label="Aumentar cantidad de ${label}">+</button>
+                  <button type="button" class="cart-control" data-cart-product="${label}" data-cart-action="remove" aria-label="Eliminar ${label}">Eliminar</button>
+                </div>
+              </li>`;
+          }).join('');
+
+          if (!count) {
+            cartCheckout.removeAttribute('href');
+            cartCheckout.setAttribute('aria-disabled', 'true');
+            return;
+          }
+
+          // Construye el mensaje con el mismo desglose mostrado en el carrito.
+          const lines = Array.from(cart, ([name, quantity]) =>
+            '- ' + quantity + 'x ' + name + ' (' + cartMoney(cartProducts.get(name)) + ' c/u)'
+          );
+          const message = [
+            'Hola, deseo comprar:',
+            ...lines,
+            'Subtotal: ' + cartMoney(subtotal) + ' MXN',
+            'Descuento aplicado (' + percent + '%): -' + cartMoney(discount) + ' MXN',
+            '*Total a pagar: ' + cartMoney(total) + ' MXN*',
+          ].join('\n');
+          cartCheckout.href = 'https://wa.me/' + cartWhatsAppPhone + '?text=' + encodeURIComponent(message);
+          cartCheckout.removeAttribute('aria-disabled');
+        }
+
+        document.getElementById('cartOpen').addEventListener('click', () => cartDialog.showModal());
+
+        // La delegación mantiene los botones activos al filtrar o buscar.
+        catalogGrid.addEventListener('click', (event) => {
+          const button = event.target.closest('[data-cart-add]');
+          if (!button) return;
+          const name = button.dataset.cartAdd;
+          cart.set(name, (cart.get(name) || 0) + 1);
+          renderCart();
+          showToast(name + ' se agregó al carrito');
+        });
+
+        cartList.addEventListener('click', (event) => {
+          const button = event.target.closest('[data-cart-action]');
+          if (!button) return;
+          const { cartProduct: name, cartAction: action } = button.dataset;
+          const quantity = cart.get(name);
+          if (action === 'remove' || (action === 'minus' && quantity === 1)) {
+            cart.delete(name);
+          } else {
+            cart.set(name, quantity + (action === 'plus' ? 1 : -1));
+          }
+          renderCart();
+
+          // Restaura el foco después de actualizar la lista de productos.
+          const next = Array.from(cartList.querySelectorAll('[data-cart-action]')).find(
+            (control) => control.dataset.cartProduct === name && control.dataset.cartAction === action
+          );
+          (next || cartList.querySelector('button') || cartDialog.querySelector('button')).focus();
+        });
+
+
+        let activeCatFilter = 'all';
+        let activeSearchTerm = '';
+
+        function updateCatalogFiltersUI() {
+          catFilterBtns.forEach((btn) => {
+            const active = btn.getAttribute('data-cat-filter') === activeCatFilter;
+            if (active) {
+              btn.classList.add('bg-gradient-to-r', 'from-neonGreen', 'to-electricCyan', 'text-voidBg', 'shadow-neon-green', 'border', 'border-transparent');
+              btn.classList.remove('bg-voidBg/80', 'text-slate-300', 'border-white/10', 'hover:border-electricCyan/50');
+            } else {
+              btn.classList.remove('bg-gradient-to-r', 'from-neonGreen', 'to-electricCyan', 'text-voidBg', 'shadow-neon-green', 'border-transparent');
+              btn.classList.add('bg-voidBg/80', 'text-slate-300', 'border', 'border-white/10', 'hover:border-electricCyan/50');
+            }
+          });
+        }
+
+        function renderCatalogView() {
+          const q = activeSearchTerm.trim().toLowerCase();
+          const showMain = activeCatFilter !== 'ondemand';
+          const filteredMain = showMain
+            ? CATALOG_ITEMS.filter((item) => {
+                const matchCat = activeCatFilter === 'all' || item.category === activeCatFilter;
+                const matchQ = !q || item.name.toLowerCase().includes(q) || item.detail.toLowerCase().includes(q) || item.tag.toLowerCase().includes(q);
+                return matchCat && matchQ;
+              })
+            : [];
+
+          const showChips = activeCatFilter === 'all' || activeCatFilter === 'ondemand' || q.length > 0;
+          const filteredChips = showChips
+            ? ON_DEMAND_ITEMS.filter((c) => !q || c.name.toLowerCase().includes(q))
+            : [];
+
+          if (mainCatalogWrapper && catalogGrid) {
+            if (filteredMain.length > 0) {
+              mainCatalogWrapper.classList.remove('hidden');
+              catalogGrid.innerHTML = filteredMain.map((item) => {
+                const msg = `Hola EagleX Tech! Quiero comprar ${item.name} (${item.price} MXN · ${item.detail}). ¿Tienes disponible?`;
+                return `
+                  <article class="card-pop tilt-spotlight group rounded-3xl cyber-glass border border-white/10 ${item.accentBorder} p-5 sm:p-6 flex flex-col justify-between shadow-cyber-panel transition-all duration-300 hover:-translate-y-1.5" style="--spot-color: rgba(0, 240, 255, 0.14);">
+                    <div class="relative z-10">
+                      <div class="flex items-start justify-between gap-3 mb-4">
+                        <div class="p-2.5 rounded-2xl border ${item.iconBg} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                          ${item.svg}
+                        </div>
+                        <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full border ${item.tagColor}">
+                          ${item.tag}
+                        </span>
+                      </div>
+
+                      <h3 class="font-display text-xl sm:text-2xl font-bold text-white tracking-tight">${item.name}</h3>
+                      <p class="font-mono text-xs text-slate-400 mt-1">${item.detail}</p>
+
+                      <div class="mt-5 pt-4 border-t border-white/10 flex items-baseline gap-1.5">
+                        <span class="font-display text-3xl sm:text-4xl font-bold text-white">${item.price}</span>
+                        <span class="font-mono text-xs sm:text-sm font-bold text-neonGreen">MXN</span>
+                      </div>
+                    </div>
+
+                    ${item.category === "streaming" ? `
+                      <button type="button" data-cart-add="${escapeHtml(item.name)}" class="btn-shimmer relative z-10 mt-5 w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-neonGreen to-emerald-400 text-voidBg font-display font-bold text-sm sm:text-base shadow-neon-green hover:brightness-110 active:scale-95 transition-all">
+                        Agregar al carrito
+                      </button>
+                    ` : `
+                    <a
+                      href="${buildWaUrl(msg)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-shimmer relative z-10 mt-5 w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-neonGreen to-emerald-400 text-voidBg font-display font-bold text-sm sm:text-base shadow-neon-green hover:brightness-110 active:scale-95 transition-all"
+                    >
+                      <span>Comprar por WhatsApp</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                    `}
+                  </article>
+                `;
+              }).join('');
+              bindInteractiveSpotlights(catalogGrid);
+            } else {
+              mainCatalogWrapper.classList.add('hidden');
+              catalogGrid.innerHTML = '';
+            }
+          }
+
+          if (onDemandSection && onDemandChipsGrid) {
+            if (filteredChips.length > 0) {
+              onDemandSection.classList.remove('hidden');
+              if (chipsCountBadge) {
+                chipsCountBadge.textContent = `${filteredChips.length} ${filteredChips.length === 1 ? 'plataforma' : 'plataformas'}`;
+              }
+              onDemandChipsGrid.innerHTML = filteredChips.map((chip) => {
+                const msg = `Hola EagleX Tech! Quiero preguntar disponibilidad y precio de ${chip.name} (bajo pedido).`;
+                return `
+                  <a
+                    href="${buildWaUrl(msg)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="card-pop group inline-flex items-center gap-2 px-4 py-2.5 sm:py-3 rounded-2xl bg-voidBg/90 border border-white/10 hover:border-neonGreen/75 hover:shadow-neon-green text-xs sm:text-sm font-semibold text-slate-200 hover:text-white active:scale-95 transition-all"
+                  >
+                    <span aria-hidden="true">${chip.icon}</span>
+                    <span>${chip.name}</span>
+                    <span class="font-mono text-neonGreen opacity-75 group-hover:translate-x-0.5 transition-transform" aria-hidden="true">→</span>
+                  </a>
+                `;
+              }).join('');
+            } else {
+              onDemandSection.classList.add('hidden');
+              onDemandChipsGrid.innerHTML = '';
+            }
+          }
+
+          if (catalogEmptyState) {
+            const empty = filteredMain.length === 0 && filteredChips.length === 0;
+            catalogEmptyState.classList.toggle('hidden', !empty);
+          }
+        }
+
+        catFilterBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCatFilter = btn.getAttribute('data-cat-filter') || 'all';
+            updateCatalogFiltersUI();
+            renderCatalogView();
+          });
+        });
+
+        catalogSearchInput?.addEventListener('input', (e) => {
+          activeSearchTerm = e.target.value || '';
+          renderCatalogView();
+        });
+
+        /* -------------------------------------------------------------------
+         * 8. VISTA 3: COTIZADOR WEB (TIPO DE NEGOCIO + ENCUESTA INTERACTIVA)
+         * ------------------------------------------------------------------- */
+        const quoteState = {
+          selectedType: 'Fonda / Restaurante',
+          customOtherText: '',
+          projectName: '',
+          selectedModules: new Set([
+            'Menú o Catálogo Digital',
+            'Ubicación en Google Maps',
+            'Botón de WhatsApp Directo',
+          ]),
+          suggestions: '',
+        };
+
+        const businessTypeGrid = document.getElementById('businessTypeGrid');
+        const totalBusinessTypesBadge = document.getElementById('totalBusinessTypesBadge');
+        const otherBusinessPanel = document.getElementById('otherBusinessPanel');
+        const otherBusinessInput = document.getElementById('otherBusinessInput');
+        const submitBusinessRequestBtn = document.getElementById('submitBusinessRequestBtn');
+        const otherBusinessFeedback = document.getElementById('otherBusinessFeedback');
+
+        const projectNameInput = document.getElementById('projectNameInput');
+        const giroQuickSelect = document.getElementById('giroQuickSelect');
+        const customGiroBadge = document.getElementById('customGiroBadge');
+        const webModulesChecklist = document.getElementById('webModulesChecklist');
+        const selectedModulesCount = document.getElementById('selectedModulesCount');
+        const toggleAllModulesBtn = document.getElementById('toggleAllModulesBtn');
+        const projectSuggestionsInput = document.getElementById('projectSuggestionsInput');
+        const webQuoteForm = document.getElementById('webQuoteForm');
+        const quoteFormError = document.getElementById('quoteFormError');
+        const saveQuoteBtn = document.getElementById('saveQuoteBtn');
+        const saveQuoteBtnLabel = document.getElementById('saveQuoteBtnLabel');
+        const quoteMoreInfoWaBtn = document.getElementById('quoteMoreInfoWaBtn');
+
+        function getAllBusinessTypes() {
+          // Insertar los tipos aprobados por admin justo antes de "Otro"
+          const baseWithoutOther = BASE_BUSINESS_TYPES.filter((t) => t.id !== 'otro');
+          const otherItem = BASE_BUSINESS_TYPES.find((t) => t.id === 'otro');
+          const dynamicApproved = appData.customBusinessTypes.map((t) => ({
+            id: t.id,
+            label: t.label,
+            icon: t.icon || '🌟',
+            desc: t.desc || 'Giro disponible',
+            isApproved: true,
+          }));
+          return [...baseWithoutOther, ...dynamicApproved, otherItem].filter(Boolean);
+        }
+
+        function getEffectiveGiro() {
+          if (quoteState.selectedType === 'Otro') {
+            const custom = quoteState.customOtherText.trim();
+            return custom ? `Otro (${custom})` : 'Otro (por definir)';
+          }
+          return quoteState.selectedType;
+        }
+
+        function renderBusinessTypes() {
+          if (!businessTypeGrid) return;
+          const allTypes = getAllBusinessTypes();
+
+          if (totalBusinessTypesBadge) {
+            totalBusinessTypesBadge.textContent = `${allTypes.length} opciones`;
+          }
+
+          businessTypeGrid.innerHTML = allTypes.map((item) => {
+            const active = quoteState.selectedType === item.label;
+            const activeClasses = active
+              ? 'border-electricCyan bg-gradient-to-r from-electricCyan/15 via-vibrantBlue/15 to-neonPurple/15 shadow-neon-cyan text-white'
+              : 'border-white/10 bg-voidBg/75 hover:border-neonPurple/50 text-slate-300';
+
+            return `
+              <button
+                type="button"
+                data-btype="${escapeHtml(item.label)}"
+                class="btype-card text-left p-4 rounded-2xl border transition-all active:scale-[0.98] flex items-center justify-between gap-3 ${activeClasses}"
+              >
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-lg shrink-0" aria-hidden="true">${item.icon}</span>
+                  <div class="min-w-0">
+                    <span class="block font-display font-bold text-sm sm:text-base leading-tight truncate">${escapeHtml(item.label)}</span>
+                    <span class="block text-xs text-slate-400 mt-0.5 truncate">${escapeHtml(item.desc)}</span>
+                  </div>
+                </div>
+                <span class="w-5 h-5 rounded-full border flex items-center justify-center shrink-0 text-[10px] font-bold ${active ? 'bg-electricCyan border-electricCyan text-voidBg' : 'border-slate-600 text-transparent'}">
+                  ✓
+                </span>
+              </button>
+            `;
+          }).join('');
+
+          businessTypeGrid.querySelectorAll('.btype-card').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const selected = btn.getAttribute('data-btype') || 'Fonda / Restaurante';
+              quoteState.selectedType = selected;
+              renderBusinessTypes();
+              syncGiroControls();
+              updateQuoteWaLink();
+            });
+          });
+
+          // Mostrar u ocultar panel de "Otro"
+          if (otherBusinessPanel) {
+            const isOther = quoteState.selectedType === 'Otro';
+            otherBusinessPanel.classList.toggle('hidden', !isOther);
+            if (isOther && otherBusinessInput && document.activeElement !== otherBusinessInput) {
+              // Foco sutil opcional solo si está vacío
+              if (!otherBusinessInput.value) otherBusinessInput.focus();
+            }
+          }
+        }
+
+        function renderGiroDropdown() {
+          if (!giroQuickSelect) return;
+          const allTypes = getAllBusinessTypes();
+          giroQuickSelect.innerHTML = allTypes
+            .map((t) => `<option value="${escapeHtml(t.label)}" class="bg-deepSurface text-white">${escapeHtml(t.label)}</option>`)
+            .join('');
+          syncGiroControls();
+        }
+
+        function syncGiroControls() {
+          if (giroQuickSelect) {
+            giroQuickSelect.value = quoteState.selectedType;
+          }
+          if (customGiroBadge) {
+            if (quoteState.selectedType === 'Otro' && quoteState.customOtherText.trim()) {
+              customGiroBadge.textContent = `Giro personalizado: ${quoteState.customOtherText.trim()}`;
+              customGiroBadge.classList.remove('hidden');
+            } else {
+              customGiroBadge.classList.add('hidden');
+            }
+          }
+        }
+
+        giroQuickSelect?.addEventListener('change', (e) => {
+          quoteState.selectedType = e.target.value;
+          renderBusinessTypes();
+          syncGiroControls();
+          updateQuoteWaLink();
+        });
+
+        otherBusinessInput?.addEventListener('input', (e) => {
+          quoteState.customOtherText = e.target.value || '';
+          syncGiroControls();
+          updateQuoteWaLink();
+        });
+
+        submitBusinessRequestBtn?.addEventListener('click', async () => {
+          const val = (otherBusinessInput?.value || '').trim();
+          if (val.length < 2) {
+            showToast('Escribe primero el tipo de negocio que deseas proponer', true);
+            otherBusinessInput?.focus();
+            return;
+          }
+
+          submitBusinessRequestBtn.disabled = true;
+          try {
+            await saveBusinessRequestRecord(val);
+            quoteState.customOtherText = val;
+            syncGiroControls();
+            updateQuoteWaLink();
+
+            if (otherBusinessFeedback) {
+              otherBusinessFeedback.textContent = `✓ Solicitud "${val}" enviada al administrador y aplicada a tu cotización.`;
+              otherBusinessFeedback.classList.remove('hidden');
+            }
+            showToast(`✓ Giro "${val}" enviado para revisión`);
+          } catch (err) {
+            console.error(err);
+            showToast('No se pudo enviar la solicitud, intenta de nuevo', true);
+          } finally {
+            submitBusinessRequestBtn.disabled = false;
+          }
+        });
+
+        function renderModulesChecklist() {
+          if (!webModulesChecklist) return;
+          webModulesChecklist.innerHTML = WEB_MODULES.map((mod) => {
+            const checked = quoteState.selectedModules.has(mod.label);
+            const classes = checked
+              ? 'border-neonGreen/75 bg-neonGreen/10 text-white shadow-[0_0_18px_rgba(0,255,136,0.14)]'
+              : 'border-white/10 bg-voidBg/80 hover:border-white/25 text-slate-300';
+            const checkClasses = checked
+              ? 'bg-neonGreen border-neonGreen text-voidBg'
+              : 'bg-transparent border-slate-600 text-transparent';
+
+            return `
+              <button
+                type="button"
+                data-module="${escapeHtml(mod.label)}"
+                aria-pressed="${checked}"
+                class="mod-check-btn text-left p-3.5 rounded-2xl border transition-all active:scale-[0.98] flex items-center justify-between gap-3 ${classes}"
+              >
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="text-base shrink-0" aria-hidden="true">${mod.icon}</span>
+                  <span class="font-semibold text-xs sm:text-sm leading-snug">${escapeHtml(mod.label)}</span>
+                </div>
+                <span class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 text-xs font-black transition-colors ${checkClasses}">
+                  ✓
+                </span>
+              </button>
+            `;
+          }).join('');
+
+          webModulesChecklist.querySelectorAll('.mod-check-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const label = btn.getAttribute('data-module');
+              if (!label) return;
+              if (quoteState.selectedModules.has(label)) {
+                quoteState.selectedModules.delete(label);
+              } else {
+                quoteState.selectedModules.add(label);
+              }
+              renderModulesChecklist();
+              updateQuoteWaLink();
+            });
+          });
+
+          const totalChecked = quoteState.selectedModules.size;
+          if (selectedModulesCount) {
+            selectedModulesCount.textContent = `${totalChecked} ${totalChecked === 1 ? 'marcado' : 'marcados'}`;
+          }
+          if (toggleAllModulesBtn) {
+            toggleAllModulesBtn.textContent = totalChecked === WEB_MODULES.length ? 'Limpiar' : 'Marcar todos';
+          }
+        }
+
+        toggleAllModulesBtn?.addEventListener('click', () => {
+          if (quoteState.selectedModules.size === WEB_MODULES.length) {
+            quoteState.selectedModules.clear();
+          } else {
+            WEB_MODULES.forEach((m) => quoteState.selectedModules.add(m.label));
+          }
+          renderModulesChecklist();
+          updateQuoteWaLink();
+        });
+
+        projectNameInput?.addEventListener('input', (e) => {
+          quoteState.projectName = e.target.value || '';
+          quoteFormError?.classList.add('hidden');
+          updateQuoteWaLink();
+        });
+
+        projectSuggestionsInput?.addEventListener('input', (e) => {
+          quoteState.suggestions = e.target.value || '';
+          updateQuoteWaLink();
+        });
+
+        function buildQuoteWhatsAppMessage(folio = '') {
+          const modulesArr = Array.from(quoteState.selectedModules);
+          const modulesText = modulesArr.length > 0
+            ? modulesArr.map((m) => `- ${m}`).join('\n')
+            : '- Me gustaría asesoría para definir los módulos';
+
+          const lines = [
+            'Hola EagleX Tech! Solicito más información sobre mi página web:',
+            folio ? `• Folio: ${folio}` : null,
+            `• Proyecto: ${quoteState.projectName.trim() || 'Por definir'}`,
+            `• Giro: ${getEffectiveGiro()}`,
+            '• Módulos seleccionados:',
+            modulesText,
+            quoteState.suggestions.trim() ? `• Sugerencias adicionales: ${quoteState.suggestions.trim()}` : null,
+          ].filter(Boolean);
+
+          return lines.join('\n');
+        }
+
+        function updateQuoteWaLink() {
+          if (quoteMoreInfoWaBtn) {
+            quoteMoreInfoWaBtn.href = buildWaUrl(buildQuoteWhatsAppMessage());
+          }
+        }
+
+        // Modal de confirmación de cotización guardada
+        const quoteSuccessModal = document.getElementById('quoteSuccessModal');
+        const closeQuoteModalBtn = document.getElementById('closeQuoteModalBtn');
+        const modalQuoteDoneBtn = document.getElementById('modalQuoteDoneBtn');
+        const modalQuoteFolio = document.getElementById('modalQuoteFolio');
+        const modalQuoteProject = document.getElementById('modalQuoteProject');
+        const modalQuoteGiro = document.getElementById('modalQuoteGiro');
+        const modalQuoteModules = document.getElementById('modalQuoteModules');
+        const modalQuoteWaFollowBtn = document.getElementById('modalQuoteWaFollowBtn');
+
+        function closeQuoteModal() {
+          quoteSuccessModal?.classList.add('hidden');
+        }
+
+        closeQuoteModalBtn?.addEventListener('click', closeQuoteModal);
+        modalQuoteDoneBtn?.addEventListener('click', closeQuoteModal);
+        quoteSuccessModal?.addEventListener('click', (e) => {
+          if (e.target === quoteSuccessModal) closeQuoteModal();
+        });
+
+        webQuoteForm?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const projectName = quoteState.projectName.trim();
+
+          if (projectName.length < 2) {
+            if (quoteFormError) {
+              quoteFormError.textContent = 'Por favor escribe el nombre de tu página web o proyecto antes de enviar.';
+              quoteFormError.classList.remove('hidden');
+            }
+            projectNameInput?.focus();
+            return;
+          }
+
+          if (quoteState.selectedType === 'Otro' && quoteState.customOtherText.trim().length < 2) {
+            if (quoteFormError) {
+              quoteFormError.textContent = 'Seleccionaste "Otro", por favor escribe tu tipo de negocio en la columna izquierda.';
+              quoteFormError.classList.remove('hidden');
+            }
+            otherBusinessInput?.focus();
+            return;
+          }
+
+          quoteFormError?.classList.add('hidden');
+          if (saveQuoteBtn) saveQuoteBtn.disabled = true;
+          if (saveQuoteBtnLabel) saveQuoteBtnLabel.textContent = 'Guardando cotización...';
+
+          try {
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            const folio = `EX-${new Date().getFullYear()}-${randomNum}`;
+            const modulesArr = Array.from(quoteState.selectedModules);
+            const effectiveGiro = getEffectiveGiro();
+
+            const record = {
+              folio,
+              projectName,
+              businessType: effectiveGiro,
+              modules: modulesArr,
+              suggestions: quoteState.suggestions.trim(),
+              status: 'Pendiente',
+              createdAt: Date.now(),
+            };
+
+            await saveQuoteRecord(record);
+
+            // Rellenar modal de confirmación
+            if (modalQuoteFolio) modalQuoteFolio.textContent = folio;
+            if (modalQuoteProject) modalQuoteProject.textContent = projectName;
+            if (modalQuoteGiro) modalQuoteGiro.textContent = effectiveGiro;
+            if (modalQuoteModules) {
+              modalQuoteModules.innerHTML = modulesArr.length > 0
+                ? modulesArr.map((m) => `<span class="px-2.5 py-1 rounded-lg bg-neonGreen/10 border border-neonGreen/30 text-neonGreen text-xs font-medium">${escapeHtml(m)}</span>`).join('')
+                : `<span class="text-xs text-slate-400">Asesoría personalizada</span>`;
+            }
+            if (modalQuoteWaFollowBtn) {
+              modalQuoteWaFollowBtn.href = buildWaUrl(buildQuoteWhatsAppMessage(folio));
+            }
+
+            quoteSuccessModal?.classList.remove('hidden');
+            showToast(`✓ Cotización ${folio} guardada con éxito`);
+
+            // Limpiar campos de texto tras guardar
+            if (projectNameInput) projectNameInput.value = '';
+            if (projectSuggestionsInput) projectSuggestionsInput.value = '';
+            quoteState.projectName = '';
+            quoteState.suggestions = '';
+            updateQuoteWaLink();
+          } catch (err) {
+            console.error(err);
+            showToast('Ocurrió un error al guardar la cotización', true);
+          } finally {
+            if (saveQuoteBtn) saveQuoteBtn.disabled = false;
+            if (saveQuoteBtnLabel) saveQuoteBtnLabel.textContent = 'Enviar Cotización';
+          }
+        });
+
+        /* -------------------------------------------------------------------
+         * 9. PANEL DE ADMINISTRADOR (PIN + 2 PESTAÑAS)
+         * ------------------------------------------------------------------- */
+        const openAdminBtn = document.getElementById('openAdminBtn');
+        const adminModal = document.getElementById('adminModal');
+        const closeAdminModalBtn = document.getElementById('closeAdminModalBtn');
+        const adminLoginView = document.getElementById('adminLoginView');
+        const adminDashboardView = document.getElementById('adminDashboardView');
+        const adminPinForm = document.getElementById('adminPinForm');
+        const adminPinInput = document.getElementById('adminPinInput');
+        const adminPinError = document.getElementById('adminPinError');
+        const adminTabBtns = document.querySelectorAll('.admin-tab-btn');
+        const adminQuotesTab = document.getElementById('adminQuotesTab');
+        const adminRequestsTab = document.getElementById('adminRequestsTab');
+        const adminQuotesBadge = document.getElementById('adminQuotesBadge');
+        const adminRequestsBadge = document.getElementById('adminRequestsBadge');
+
+        let adminUnlocked = false;
+        let activeAdminTab = 'quotes';
+        let pendingDeleteId = null;
+
+        function openAdminModal() {
+          adminModal?.classList.remove('hidden');
+          if (adminUnlocked) {
+            adminLoginView?.classList.add('hidden');
+            adminDashboardView?.classList.remove('hidden');
+            renderAdminPanel();
+          } else {
+            adminLoginView?.classList.remove('hidden');
+            adminDashboardView?.classList.add('hidden');
+            adminPinError?.classList.add('hidden');
+            if (adminPinInput) {
+              adminPinInput.value = '';
+              setTimeout(() => adminPinInput.focus(), 60);
+            }
+          }
+        }
+
+        function closeAdminModal() {
+          adminModal?.classList.add('hidden');
+          pendingDeleteId = null;
+        }
+
+        openAdminBtn?.addEventListener('click', openAdminModal);
+        closeAdminModalBtn?.addEventListener('click', closeAdminModal);
+        adminModal?.addEventListener('click', (e) => {
+          if (e.target === adminModal) closeAdminModal();
+        });
+
+        adminPinForm?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const pin = (adminPinInput?.value || '').trim();
+          if (pin === CONTACT.adminPin) {
+            adminUnlocked = true;
+            adminPinError?.classList.add('hidden');
+            adminLoginView?.classList.add('hidden');
+            adminDashboardView?.classList.remove('hidden');
+            setAdminTab('quotes');
+            renderAdminPanel();
+          } else {
+            adminPinError?.classList.remove('hidden');
+            if (adminPinInput) {
+              adminPinInput.value = '';
+              adminPinInput.focus();
+            }
+          }
+        });
+
+        function setAdminTab(tabName) {
+          activeAdminTab = tabName;
+          adminTabBtns.forEach((btn) => {
+            const active = btn.getAttribute('data-admin-tab') === tabName;
+            if (active) {
+              btn.classList.add('bg-electricCyan/20', 'text-electricCyan', 'border', 'border-electricCyan/50');
+              btn.classList.remove('bg-white/5', 'text-slate-400', 'border-white/10');
+            } else {
+              btn.classList.remove('bg-electricCyan/20', 'text-electricCyan', 'border', 'border-electricCyan/50');
+              btn.classList.add('bg-white/5', 'text-slate-400', 'border', 'border-white/10');
+            }
+          });
+          adminQuotesTab?.classList.toggle('hidden', tabName !== 'quotes');
+          adminRequestsTab?.classList.toggle('hidden', tabName !== 'requests');
+        }
+
+        adminTabBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tab = btn.getAttribute('data-admin-tab');
+            if (tab) setAdminTab(tab);
+          });
+        });
+
+        function renderAdminPanel() {
+          if (adminQuotesBadge) adminQuotesBadge.textContent = String(appData.quotes.length);
+          if (adminRequestsBadge) adminRequestsBadge.textContent = String(appData.businessRequests.length);
+
+          // Pestaña 1: Cotizaciones recibidas
+          if (adminQuotesTab) {
+            if (appData.quotes.length === 0) {
+              adminQuotesTab.innerHTML = `
+                <div class="rounded-2xl bg-voidBg/70 border border-white/10 p-10 text-center">
+                  <p class="font-display font-bold text-lg text-white">Aún no hay cotizaciones registradas</p>
+                  <p class="text-sm text-slate-400 mt-1">Cuando los visitantes envíen su encuesta desde "Cotizar Web", aparecerán aquí automáticamente.</p>
+                </div>
+              `;
+            } else {
+              adminQuotesTab.innerHTML = appData.quotes.map((q) => {
+                const isDone = q.status === 'Atendida';
+                const statusBadge = isDone
+                  ? 'bg-neonGreen/15 text-neonGreen border-neonGreen/40'
+                  : 'bg-amber-500/15 text-amber-300 border-amber-400/40';
+                const mods = Array.isArray(q.modules) ? q.modules : [];
+                const followMsg = `Hola! Te escribo de EagleX Tech sobre tu cotización ${q.folio || ''} para el proyecto "${q.projectName || ''}" (${q.businessType || ''}).`;
+                const isConfirmingDelete = pendingDeleteId === q.id;
+
+                return `
+                  <div class="rounded-2xl bg-voidBg/85 border border-white/10 p-4 sm:p-5 space-y-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+                      <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="font-mono text-xs font-bold text-electricCyan px-2.5 py-1 rounded-lg bg-electricCyan/10 border border-electricCyan/30">${escapeHtml(q.folio || 'SIN FOLIO')}</span>
+                        <span class="font-mono text-xs text-slate-400">${escapeHtml(formatDateTime(q.createdAt))}</span>
+                      </div>
+                      <span class="font-mono text-xs font-bold px-3 py-1 rounded-full border ${statusBadge}">
+                        ${escapeHtml(q.status || 'Pendiente')}
+                      </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                      <div>
+                        <span class="block text-xs text-slate-500">Proyecto</span>
+                        <span class="font-display font-bold text-base text-white">${escapeHtml(q.projectName)}</span>
+                      </div>
+                      <div>
+                        <span class="block text-xs text-slate-500">Giro</span>
+                        <span class="font-semibold text-neonPurple">${escapeHtml(q.businessType)}</span>
+                      </div>
+                    </div>
+
+                    <div>
+                      <span class="block text-xs text-slate-500 mb-1.5">Módulos marcados (${mods.length})</span>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${mods.length > 0
+                          ? mods.map((m) => `<span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-200">${escapeHtml(m)}</span>`).join('')
+                          : `<span class="text-xs text-slate-500">Sin módulos específicos</span>`
+                        }
+                      </div>
+                    </div>
+
+                    ${q.suggestions ? `
+                      <div class="rounded-xl bg-deepSurface/80 border border-white/5 p-3">
+                        <span class="block text-xs text-slate-400 mb-1">Sugerencias del cliente:</span>
+                        <p class="text-xs sm:text-sm text-slate-200 whitespace-pre-line">${escapeHtml(q.suggestions)}</p>
+                      </div>
+                    ` : ''}
+
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                      <button
+                        type="button"
+                        data-toggle-quote="${escapeHtml(q.id)}"
+                        data-current-status="${escapeHtml(q.status || 'Pendiente')}"
+                        class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-neonGreen/20 border border-white/15 hover:border-neonGreen/50 text-xs font-semibold text-slate-200 hover:text-neonGreen transition-colors"
+                      >
+                        ${isDone ? 'Marcar como Pendiente' : 'Marcar como Atendida'}
+                      </button>
+                      <a
+                        href="${buildWaUrl(followMsg)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="px-3.5 py-2 rounded-xl bg-neonGreen/15 hover:bg-neonGreen text-neonGreen hover:text-voidBg border border-neonGreen/40 text-xs font-bold transition-colors"
+                      >
+                        Contactar WhatsApp
+                      </a>
+                      <button
+                        type="button"
+                        data-delete-quote="${escapeHtml(q.id)}"
+                        class="ml-auto px-3.5 py-2 rounded-xl ${isConfirmingDelete ? 'bg-rose-600 text-white border-rose-500' : 'bg-rose-500/10 hover:bg-rose-500/25 text-rose-300 border-rose-500/35'} border text-xs font-semibold transition-colors"
+                      >
+                        ${isConfirmingDelete ? '¿Confirmar borrado?' : 'Eliminar'}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('');
+
+              adminQuotesTab.querySelectorAll('[data-toggle-quote]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                  toggleQuoteStatus(btn.getAttribute('data-toggle-quote'), btn.getAttribute('data-current-status'));
+                });
+              });
+
+              adminQuotesTab.querySelectorAll('[data-delete-quote]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                  const id = btn.getAttribute('data-delete-quote');
+                  if (pendingDeleteId === id) {
+                    pendingDeleteId = null;
+                    removeQuoteRecord(id);
+                  } else {
+                    pendingDeleteId = id;
+                    renderAdminPanel();
+                  }
+                });
+              });
+            }
+          }
+
+          // Pestaña 2: Solicitudes de tipo de negocio
+          if (adminRequestsTab) {
+            if (appData.businessRequests.length === 0) {
+              adminRequestsTab.innerHTML = `
+                <div class="rounded-2xl bg-voidBg/70 border border-white/10 p-10 text-center">
+                  <p class="font-display font-bold text-lg text-white">No hay solicitudes pendientes</p>
+                  <p class="text-sm text-slate-400 mt-1">Cuando un visitante seleccione "Otro" y envíe su giro de negocio, podrás aprobarlo aquí para agregarlo al cotizador.</p>
+                </div>
+              `;
+            } else {
+              adminRequestsTab.innerHTML = appData.businessRequests.map((req) => `
+                <div class="rounded-2xl bg-voidBg/85 border border-white/10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <span class="font-mono text-[11px] text-electricCyan uppercase">Giro propuesto</span>
+                    <h4 class="font-display font-bold text-lg text-white mt-0.5">${escapeHtml(req.name)}</h4>
+                    <p class="font-mono text-xs text-slate-400 mt-0.5">${escapeHtml(formatDateTime(req.createdAt))}</p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      data-approve-req="${escapeHtml(req.id)}"
+                      data-approve-name="${escapeHtml(req.name)}"
+                      class="px-4 py-2.5 rounded-xl bg-neonGreen text-voidBg font-display font-bold text-xs sm:text-sm shadow-neon-green hover:brightness-110 transition-all"
+                    >
+                      Aprobar y Agregar
+                    </button>
+                    <button
+                      type="button"
+                      data-discard-req="${escapeHtml(req.id)}"
+                      class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 font-display font-semibold text-xs sm:text-sm transition-colors"
+                    >
+                      Descartar
+                    </button>
+                  </div>
+                </div>
+              `).join('');
+
+              adminRequestsTab.querySelectorAll('[data-approve-req]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                  approveBusinessRequest(btn.getAttribute('data-approve-req'), btn.getAttribute('data-approve-name'));
+                });
+              });
+
+              adminRequestsTab.querySelectorAll('[data-discard-req]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                  discardBusinessRequest(btn.getAttribute('data-discard-req'));
+                });
+              });
+            }
+          }
+        }
+
+        /* -------------------------------------------------------------------
+         * 10. COPIADO RÁPIDO DEL TELÉFONO (document.execCommand)
+         * ------------------------------------------------------------------- */
+        const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+        copyPhoneBtn?.addEventListener('click', () => {
+          try {
+            const temp = document.createElement('textarea');
+            temp.value = CONTACT.whatsappDisplay.replace(/\s+/g, '');
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+
+            copyPhoneBtn.textContent = '¡Copiado!';
+            showToast(`✓ Número ${CONTACT.whatsappDisplay} copiado`);
+            setTimeout(() => {
+              copyPhoneBtn.textContent = 'Copiar';
+            }, 2000);
+          } catch {
+            showToast(`WhatsApp: ${CONTACT.whatsappDisplay}`);
+          }
+        });
+
+        /* -------------------------------------------------------------------
+         * 11. EFECTO 3D TILT + SPOTLIGHT INTERACTIVO EN TARJETAS
+         * ------------------------------------------------------------------- */
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+        function bindInteractiveSpotlights(root = document) {
+          if (prefersReduced) return;
+
+          root.querySelectorAll('.tilt-spotlight').forEach((card) => {
+            if (card.dataset.spotBound) return;
+            card.dataset.spotBound = '1';
+
+            card.addEventListener('mousemove', (e) => {
+              const rect = card.getBoundingClientRect();
+              const x = e.clientX - rect.left;
+              const y = e.clientY - rect.top;
+              card.style.setProperty('--mx', `${x}px`);
+              card.style.setProperty('--my', `${y}px`);
+            }, { passive: true });
+          });
+
+          if (isTouchDevice) return;
+
+          root.querySelectorAll('.tilt-card').forEach((wrap) => {
+            if (wrap.dataset.tiltBound) return;
+            wrap.dataset.tiltBound = '1';
+
+            wrap.addEventListener('mousemove', (e) => {
+              const rect = wrap.getBoundingClientRect();
+              const px = (e.clientX - rect.left) / rect.width - 0.5;
+              const py = (e.clientY - rect.top) / rect.height - 0.5;
+              const rotY = px * 8;
+              const rotX = -py * 8;
+              wrap.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
+            }, { passive: true });
+
+            wrap.addEventListener('mouseleave', () => {
+              wrap.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+            });
+          });
+        }
+
+        /* -------------------------------------------------------------------
+         * 12. INTERSECTION OBSERVER PARA SCROLL REVEAL Y CONTADORES
+         * ------------------------------------------------------------------- */
+        function initScrollAnimations() {
+          const revealNodes = document.querySelectorAll('.reveal-on-scroll');
+          if (prefersReduced || !('IntersectionObserver' in window)) {
+            revealNodes.forEach((n) => n.classList.add('is-visible'));
+            return;
+          }
+
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-visible');
+
+                // Animar contadores dentro del elemento visible
+                entry.target.querySelectorAll('.counter-val').forEach((counterEl) => {
+                  if (counterEl.dataset.counted) return;
+                  counterEl.dataset.counted = '1';
+                  const target = parseInt(counterEl.getAttribute('data-target') || '0', 10);
+                  if (!target) return;
+                  const duration = 900;
+                  const start = performance.now();
+                  function step(now) {
+                    const progress = Math.min((now - start) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    counterEl.textContent = String(Math.round(eased * target));
+                    if (progress < 1) requestAnimationFrame(step);
+                  }
+                  requestAnimationFrame(step);
+                });
+
+                observer.unobserve(entry.target);
+              });
+            },
+            { threshold: 0.14 }
+          );
+
+          revealNodes.forEach((el) => observer.observe(el));
+        }
+
+        /* -------------------------------------------------------------------
+         * 13. FONDO MULTICAPA CANVAS HTML5 (PERSPECTIVA + PULSOS + PARTÍCULAS)
+         * ------------------------------------------------------------------- */
+        function initCyberCanvas() {
+          const canvas = document.getElementById('cyberCanvas');
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+
+          let width = 0;
+          let height = 0;
+          let dpr = 1;
+          let particles = [];
+          let pulses = [];
+          let gridOffset = 0;
+          const pointer = { x: -9999, y: -9999, active: false };
+
+          const colors = ['#00ff88', '#00f0ff', '#38bdf8', '#a855f7'];
+
+          function resize() {
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const particleCount = width < 640 ? 28 : width < 1024 ? 46 : 68;
+            particles = Array.from({ length: particleCount }, () => ({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              vx: (Math.random() - 0.5) * 0.45,
+              vy: (Math.random() - 0.5) * 0.45,
+              r: Math.random() * 1.9 + 0.9,
+              color: colors[Math.floor(Math.random() * colors.length)],
+            }));
+
+            const pulseCount = width < 640 ? 4 : 8;
+            pulses = Array.from({ length: pulseCount }, () => ({
+              lane: Math.floor(Math.random() * 11) - 5,
+              progress: Math.random(),
+              speed: 0.003 + Math.random() * 0.004,
+              color: Math.random() > 0.5 ? '#00ff88' : '#00f0ff',
+            }));
+
+            if (prefersReduced) draw();
+          }
+
+          function drawPerspectiveGrid() {
+            const horizonY = height * 0.56;
+            const vpX = width * 0.5;
+            const spread = width * 1.25;
+
+            ctx.save();
+            // Líneas horizontales en perspectiva
+            const rows = 12;
+            for (let i = 0; i < rows; i++) {
+              const t = ((i / rows) + gridOffset) % 1;
+              const y = horizonY + Math.pow(t, 2.2) * (height - horizonY + 40);
+              const alpha = t * 0.14;
+              ctx.beginPath();
+              ctx.moveTo(0, y);
+              ctx.lineTo(width, y);
+              ctx.strokeStyle = `rgba(0, 240, 255, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+
+            // Líneas verticales fugando al horizonte
+            const cols = 12;
+            for (let c = -cols / 2; c <= cols / 2; c++) {
+              const topX = vpX + c * (width / 16);
+              const bottomX = vpX + c * (spread / 8);
+              const grad = ctx.createLinearGradient(topX, horizonY, bottomX, height);
+              grad.addColorStop(0, 'rgba(168, 85, 247, 0.0)');
+              grad.addColorStop(0.45, 'rgba(56, 189, 248, 0.09)');
+              grad.addColorStop(1, 'rgba(0, 255, 136, 0.14)');
+              ctx.beginPath();
+              ctx.moveTo(topX, horizonY);
+              ctx.lineTo(bottomX, height);
+              ctx.strokeStyle = grad;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+
+            // Pulsos de luz recorriendo los carriles de la cuadrícula
+            for (let p of pulses) {
+              if (!prefersReduced) {
+                p.progress += p.speed;
+                if (p.progress > 1) {
+                  p.progress = 0;
+                  p.lane = Math.floor(Math.random() * 11) - 5;
+                }
+              }
+              const topX = vpX + p.lane * (width / 16);
+              const bottomX = vpX + p.lane * (spread / 8);
+              const eased = Math.pow(p.progress, 2.1);
+              const px = topX + (bottomX - topX) * eased;
+              const py = horizonY + (height - horizonY) * eased;
+              const radius = 2 + eased * 3.5;
+
+              const glow = ctx.createRadialGradient(px, py, 0, px, py, radius * 5);
+              glow.addColorStop(0, p.color);
+              glow.addColorStop(1, 'rgba(0, 240, 255, 0)');
+              ctx.fillStyle = glow;
+              ctx.beginPath();
+              ctx.arc(px, py, radius * 5, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+
+          function drawConstellation() {
+            const maxDist = width < 640 ? 95 : 135;
+
+            for (let i = 0; i < particles.length; i++) {
+              const p = particles[i];
+              if (!prefersReduced) {
+                // Reacción suave al cursor/touch
+                if (pointer.active) {
+                  const dx = pointer.x - p.x;
+                  const dy = pointer.y - p.y;
+                  const dist = Math.hypot(dx, dy);
+                  if (dist < 150 && dist > 1) {
+                    const force = (150 - dist) / 150;
+                    p.x -= (dx / dist) * force * 1.1;
+                    p.y -= (dy / dist) * force * 1.1;
+                  }
+                }
+
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0 || p.x > width) p.vx *= -1;
+                if (p.y < 0 || p.y > height) p.vy *= -1;
+              }
+
+              // Dibujar partícula
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fillStyle = p.color;
+              ctx.fill();
+
+              // Conectar partículas cercanas
+              for (let j = i + 1; j < particles.length; j++) {
+                const p2 = particles[j];
+                const dx = p.x - p2.x;
+                const dy = p.y - p2.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < maxDist) {
+                  const alpha = (1 - dist / maxDist) * 0.22;
+                  ctx.beginPath();
+                  ctx.moveTo(p.x, p.y);
+                  ctx.lineTo(p2.x, p2.y);
+                  ctx.strokeStyle = `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
+                  ctx.lineWidth = 0.9;
+                  ctx.stroke();
+                }
+              }
+
+              // Conectar suavemente con el cursor si está cerca
+              if (pointer.active) {
+                const dxm = pointer.x - p.x;
+                const dym = pointer.y - p.y;
+                const dm = Math.hypot(dxm, dym);
+                if (dm < 155) {
+                  const alpha = (1 - dm / 155) * 0.35;
+                  ctx.beginPath();
+                  ctx.moveTo(p.x, p.y);
+                  ctx.lineTo(pointer.x, pointer.y);
+                  ctx.strokeStyle = `rgba(0, 255, 136, ${alpha.toFixed(3)})`;
+                  ctx.lineWidth = 1;
+                  ctx.stroke();
+                }
+              }
+            }
+          }
+
+          function draw() {
+            ctx.clearRect(0, 0, width, height);
+            drawPerspectiveGrid();
+            drawConstellation();
+          }
+
+          function animate() {
+            gridOffset = (gridOffset + 0.0022) % 1;
+            draw();
+            requestAnimationFrame(animate);
+          }
+
+          window.addEventListener('mousemove', (e) => {
+            pointer.x = e.clientX;
+            pointer.y = e.clientY;
+            pointer.active = true;
+          }, { passive: true });
+
+          window.addEventListener('touchmove', (e) => {
+            if (e.touches && e.touches[0]) {
+              pointer.x = e.touches[0].clientX;
+              pointer.y = e.touches[0].clientY;
+              pointer.active = true;
+            }
+          }, { passive: true });
+
+          window.addEventListener('mouseleave', () => { pointer.active = false; });
+          window.addEventListener('touchend', () => { pointer.active = false; });
+          window.addEventListener('resize', resize, { passive: true });
+
+          resize();
+          if (!prefersReduced) requestAnimationFrame(animate);
+        }
+
+        /* -------------------------------------------------------------------
+         * 14. INICIALIZACIÓN GENERAL
+         * ------------------------------------------------------------------- */
+        renderBusinessTypes();
+        renderGiroDropdown();
+        renderModulesChecklist();
+        updateQuoteWaLink();
+        renderCart();
+        updateCatalogFiltersUI();
+        renderCatalogView();
+        setView('home');
+        bindInteractiveSpotlights(document);
+        initScrollAnimations();
+        initCyberCanvas();
+        initCloudStorage();
+
+      } catch (error) {
+        console.error('Error al inicializar EagleX Tech:', error);
+      }
+    })();
+  </script>
+</body>
+</html>
