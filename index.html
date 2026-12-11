@@ -509,6 +509,43 @@
     #cartCheckout[aria-disabled="true"] { color: #d5dae2; background: #374151; cursor: default; }
     #cartOpen:focus-visible, #streamCart :focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
 
+    /* En pantallas pequeñas, nombre y precio comparten la primera fila. */
+    @media (max-width: 639px) {
+      #view-catalog .catalog-intro { margin-bottom: .75rem; padding-top: 0; }
+      #view-catalog .catalog-intro > button,
+      #view-catalog .catalog-intro > div > div > span,
+      #view-catalog .catalog-intro > div > div:nth-child(2) { display: none; }
+      #view-catalog h1 { font-size: 1.55rem; }
+      #view-catalog .catalog-tools { padding: .65rem; margin-bottom: .75rem; }
+      #view-catalog [role="tablist"] { gap: .3rem; margin-top: .45rem; }
+      #view-catalog .cat-filter-btn { padding: .55rem .6rem; }
+      #catalogGrid { gap: .65rem; }
+      #catalogGrid article { padding: .85rem; }
+      #catalogGrid article > div { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: .5rem; }
+      #catalogGrid article > div > div:first-child { display: none; }
+      #catalogGrid article h3 { grid-area: 1 / 1; line-height: 1.2; }
+      #catalogGrid article p { grid-area: 2 / 1 / 3 / 3; }
+      #catalogGrid article > div > div:last-child { grid-area: 1 / 2; padding: 0; margin: 0; border: 0; }
+      #catalogGrid article > div > div:last-child span:first-child { font-size: 1.5rem; }
+      #catalogGrid article > :is(button,a) { min-height: 44px; margin-top: .65rem; padding: .5rem; }
+    }
+  
+    #view-referrals[hidden], #view-referrals [hidden], [data-cat-filter][hidden], #emptySearchWaBtn[hidden] { display:none!important; }
+    .ref-shell { max-width:64rem; margin:auto; padding:1rem; }
+    .ref-panel { border:1px solid #32415a; border-radius:1.25rem; padding:clamp(1rem,3vw,2rem); margin:1rem 0; }
+    #refAccess { max-width:32rem; }
+    .ref-shell label { display:block; margin:.65rem 0; }
+    .ref-shell input { display:block; width:100%; background:#04060d; color:white; border:1px solid #43546a; border-radius:.6rem; padding:.65rem; margin-top:.25rem; }
+    .ref-shell button,.ref-shell a { padding:.6rem .8rem; border:1px solid #425569; border-radius:.65rem; }
+    .ref-shell button:disabled { opacity:.6; }
+    .ref-tabs,.ref-bar { display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; }
+    .ref-bar { justify-content:space-between; }
+    .ref-shell .ref-primary,.ref-tabs [aria-pressed=true] { background:#00ff88; color:#04060d; font-weight:700; }
+    .ref-shell h2 { font-weight:700; font-size:1.25rem; }
+    .ref-row { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:1rem; align-items:center; border-bottom:1px solid #304050; padding:.75rem 0; }
+    .ref-row output { display:block; color:#00ff88; }
+    #refRows { margin:1rem 0; }
+    @media(max-width:640px){.ref-row{grid-template-columns:1fr 1fr}.ref-row strong{grid-column:1/-1}.ref-row label{margin:0}}
   </style>
 </head>
 <body class="bg-voidBg text-slate-100 antialiased selection:bg-electricCyan selection:text-voidBg min-h-screen flex flex-col">
@@ -568,7 +605,10 @@
           <button type="button" data-nav-view="catalog" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200">
             Cuentas Premium
           </button>
-          <button type="button" data-nav-view="web" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200">
+          <button type="button" data-nav-view="referrals" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200">
+            Referidos
+          </button>
+<button type="button" data-nav-view="web" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200">
             Cotizar Web
           </button>
         </nav>
@@ -608,14 +648,17 @@
 
       <!-- Barra switcher rápida para móvil -->
       <div class="md:hidden pb-2.5">
-        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-voidBg/90 border border-white/10">
+        <div class="grid grid-cols-4 gap-1.5 p-1 rounded-2xl bg-voidBg/90 border border-white/10">
           <button type="button" data-nav-view="home" class="nav-tab-mobile py-2 px-2 rounded-xl text-xs font-bold transition-all text-center">
             Inicio
           </button>
           <button type="button" data-nav-view="catalog" class="nav-tab-mobile py-2 px-2 rounded-xl text-xs font-bold transition-all text-center">
-            Cuentas
+            Cuentas Premium
           </button>
-          <button type="button" data-nav-view="web" class="nav-tab-mobile py-2 px-2 rounded-xl text-xs font-bold transition-all text-center">
+          <button type="button" data-nav-view="referrals" class="nav-tab-mobile py-2 px-2 rounded-xl text-xs font-bold transition-all text-center">
+            Referidos
+          </button>
+<button type="button" data-nav-view="web" class="nav-tab-mobile py-2 px-2 rounded-xl text-xs font-bold transition-all text-center">
             Cotizar Web
           </button>
         </div>
@@ -639,8 +682,12 @@
         <span>Cuentas Premium</span>
         <span class="text-neonGreen">→</span>
       </button>
-      <button type="button" data-nav-view="web" class="w-full text-left px-4 py-3 rounded-xl font-display font-semibold text-sm text-slate-200 hover:bg-white/5 hover:text-neonPurple flex items-center justify-between transition-colors">
-        <span>Cotizar Página Web</span>
+      <button type="button" data-nav-view="referrals" class="w-full text-left px-4 py-3 rounded-xl font-display font-semibold text-sm text-slate-200 hover:bg-white/5 hover:text-neonPurple flex items-center justify-between transition-colors">
+        <span>Referidos</span>
+        <span class="text-neonPurple">→</span>
+      </button>
+<button type="button" data-nav-view="web" class="w-full text-left px-4 py-3 rounded-xl font-display font-semibold text-sm text-slate-200 hover:bg-white/5 hover:text-neonPurple flex items-center justify-between transition-colors">
+        <span>Cotizar Web</span>
         <span class="text-neonPurple">→</span>
       </button>
     </div>
@@ -961,7 +1008,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Cabecera + Botón volver -->
-        <div class="pt-3 sm:pt-6 mb-8">
+        <div class="catalog-intro pt-3 sm:pt-6 mb-8">
           <button
             type="button"
             data-nav-view="home"
@@ -981,7 +1028,7 @@
                 <span class="digital-green-cyan-text">Catálogo Digital Premium</span>
               </h1>
               <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
-                Precios claros en MXN con garantía activa y entrega directa por WhatsApp. Busca tu plataforma favorita o filtra por categoría.
+                Descuentos en streaming: 2 artículos, 10% de descuento. Desde 3, 20%.
               </p>
             </div>
             <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-neonGreen/10 border border-neonGreen/35 self-start md:self-auto">
@@ -991,16 +1038,17 @@
           </div>
         </div>
 
+        <p id="refStoreStatus" hidden role="status" class="text-neonGreen mb-3"></p>
         <!-- Barra de búsqueda en vivo + Filtros animados -->
-        <div class="rounded-3xl cyber-glass border border-white/10 p-4 sm:p-5 mb-8 space-y-4 shadow-cyber-panel">
+        <div class="catalog-tools rounded-3xl cyber-glass border border-white/10 p-4 sm:p-5 mb-8 space-y-4 shadow-cyber-panel">
           <div class="relative">
             <svg class="w-5 h-5 text-electricCyan absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
             </svg>
             <input
-              id="catalogSearchInput"
+              id="catalogSearchInput" aria-label="Buscar plataforma o licencia"
               type="search"
-              placeholder="Buscar plataforma o licencia (ej. Netflix, Spotify, Gemini, Office, IPTV...)"
+              placeholder="Buscar plataforma o licencia"
               class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-voidBg/90 border border-white/15 focus:border-neonGreen focus:ring-2 focus:ring-neonGreen/25 text-white placeholder-slate-500 text-sm sm:text-base outline-none transition-all"
             />
           </div>
@@ -1437,7 +1485,36 @@
       </div>
     </section>
 
-  </main>
+  <section id="view-referrals" class="spa-view" hidden>
+  <div class="ref-shell">
+    <h1 class="font-display text-3xl font-bold">Portal de referidos</h1>
+    <div id="refAccess" class="ref-panel cyber-glass">
+      <div class="ref-tabs"><button id="refLoginTab" aria-pressed="true">Iniciar sesión</button><button id="refJoinTab" aria-pressed="false">Crear cuenta de referido</button></div>
+      <form id="refForm">
+        <label id="refNameWrap" hidden>Nombre completo o tienda<input id="refName" maxlength="80" autocomplete="organization"></label>
+        <label>Usuario<input id="refSlug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" maxlength="40" placeholder="carlos-stream" autocomplete="username"></label>
+        <label id="refPhoneWrap" hidden>WhatsApp con código de país<input id="refPhone" type="tel" pattern="[1-9][0-9]{7,14}" placeholder="5212220000000"></label>
+        <label>Contraseña<input id="refPassword" type="password" minlength="8" required autocomplete="current-password"></label>
+        <button class="ref-primary" id="refSubmit">Iniciar sesión</button>
+      </form>
+    </div>
+    <div id="refDash" hidden>
+      <div class="ref-panel cyber-glass">
+        <div class="ref-bar"><h2 id="refWelcome"></h2><button id="refExit">Cerrar sesión</button></div>
+        <label>Enlace único de venta<input id="refLink" readonly></label>
+        <div class="ref-bar"><button id="refCopy">Copiar link</button><a id="refPreview" target="_blank" rel="noopener">Vista previa ↗</a></div>
+      </div>
+      <form id="refPrices" class="ref-panel cyber-glass">
+        <h2>Mis precios en MXN</h2>
+        <p>Deja el precio vacío para ocultar un producto. La ganancia por unidad se calcula antes del descuento del carrito.</p>
+        <div id="refRows"></div><button class="ref-primary">Guardar mis precios</button>
+      </form>
+    </div>
+    <p role="status" aria-live="polite" id="refStatus"></p>
+  </div>
+</section>
+
+</main>
 
   <!-- ===================================================================== -->
   <!-- PIE DE PÁGINA (SIN '//', CON UBICACIÓN DISCRETA Y BOTÓN ADMIN)        -->
@@ -1799,8 +1876,8 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, getDoc, getDocFromServer, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     (() => {
       'use strict';
@@ -2106,6 +2183,7 @@
          * ------------------------------------------------------------------- */
         const views = {
           home: document.getElementById('view-home'),
+          referrals: document.getElementById('view-referrals'),
           catalog: document.getElementById('view-catalog'),
           web: document.getElementById('view-web'),
         };
@@ -2115,6 +2193,8 @@
 
         function setView(viewName) {
           if (!views[viewName]) return;
+          views.referrals.hidden = viewName !== 'referrals';
+          if (viewName === 'referrals' && !dashboard) resumeReferral();
 
           Object.keys(views).forEach((key) => {
             const el = views[key];
@@ -2428,17 +2508,802 @@
         const catalogSearchInput = document.getElementById('catalogSearchInput');
         const catFilterBtns = document.querySelectorAll('.cat-filter-btn');
 
+        // Configuración pública de la app web de Firebase del portal (proyecto separado).
+        const REF_FIREBASE_CONFIG = null;
+        const refId = new URLSearchParams(location.search).get('ref');
+        const referred = refId !== null;
+        const refVariants = [
+  {
+    "id": "p001",
+    "label": "ADOBE CREATIVE CLOUD PAQUETE · 30 días",
+    "duration": "30 días",
+    "software": true
+  },
+  {
+    "id": "p002",
+    "label": "AMAZON PRIME VIDEO COMPLETA · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p003",
+    "label": "AMAZON PRIME VIDEO PANTALLA · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p004",
+    "label": "APPLE TV COMPLETA · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p005",
+    "label": "APPLE TV PANTALLA · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p006",
+    "label": "AVAST ANTIVIRUS · 365 días",
+    "duration": "365 días",
+    "software": true
+  },
+  {
+    "id": "p007",
+    "label": "AVIRA ANTIVIRUS · 90 días",
+    "duration": "90 días",
+    "software": true
+  },
+  {
+    "id": "p008",
+    "label": "CANVA EDU GEN · 30 días",
+    "duration": "30 días",
+    "software": true
+  },
+  {
+    "id": "p009",
+    "label": "CANVA EDU GEN · 60 días",
+    "duration": "60 días",
+    "software": true
+  },
+  {
+    "id": "p010",
+    "label": "CANVA EDU GEN · 90 días",
+    "duration": "90 días",
+    "software": true
+  },
+  {
+    "id": "p011",
+    "label": "CANVA EDU GEN · 180 días",
+    "duration": "180 días",
+    "software": true
+  },
+  {
+    "id": "p012",
+    "label": "CANVA EDU GEN · 365 días",
+    "duration": "365 días",
+    "software": true
+  },
+  {
+    "id": "p013",
+    "label": "CANVA EDU A CORREO · 30 días",
+    "duration": "30 días",
+    "software": true
+  },
+  {
+    "id": "p014",
+    "label": "CANVA EDU A CORREO · 60 días",
+    "duration": "60 días",
+    "software": true
+  },
+  {
+    "id": "p015",
+    "label": "CANVA EDU A CORREO · 90 días",
+    "duration": "90 días",
+    "software": true
+  },
+  {
+    "id": "p016",
+    "label": "CANVA EDU A CORREO · 180 días",
+    "duration": "180 días",
+    "software": true
+  },
+  {
+    "id": "p017",
+    "label": "CANVA EDU A CORREO · 365 días",
+    "duration": "365 días",
+    "software": true
+  },
+  {
+    "id": "p018",
+    "label": "CANVA PRO · 30 días",
+    "duration": "30 días",
+    "software": true
+  },
+  {
+    "id": "p019",
+    "label": "CAPCUT PRO APK · 30 días",
+    "duration": "30 días",
+    "software": true
+  },
+  {
+    "id": "p020",
+    "label": "CAPCUT PRO APK · 90 días",
+    "duration": "90 días",
+    "software": true
+  },
+  {
+    "id": "p021",
+    "label": "CAPCUT PRO APK · 180 días",
+    "duration": "180 días",
+    "software": true
+  },
+  {
+    "id": "p022",
+    "label": "CAPCUT PRO APK · 365 días",
+    "duration": "365 días",
+    "software": true
+  },
+  {
+    "id": "p023",
+    "label": "CHATGPT PLUS 1M 27D GTIA · 27 días",
+    "duration": "27 días",
+    "software": true
+  },
+  {
+    "id": "p024",
+    "label": "CORREOS A DOMINIO 1 AÑO · 365 días",
+    "duration": "365 días",
+    "software": true
+  },
+  {
+    "id": "p025",
+    "label": "CRUNCHYROLL COMPLETA · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p026",
+    "label": "CRUNCHYROLL PANTALLA MEGAFAN · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p027",
+    "label": "DAZN PREMIUM · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p028",
+    "label": "DEEZER PREMIUM · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p029",
+    "label": "DEEZER PREMIUM · 60 días",
+    "duration": "60 días",
+    "software": false
+  },
+  {
+    "id": "p030",
+    "label": "DEEZER PREMIUM · 90 días",
+    "duration": "90 días",
+    "software": false
+  },
+  {
+    "id": "p031",
+    "label": "DEEZER PREMIUM · 180 días",
+    "duration": "180 días",
+    "software": false
+  },
+  {
+    "id": "p032",
+    "label": "DEEZER PREMIUM · 365 días",
+    "duration": "365 días",
+    "software": false
+  },
+  {
+    "id": "p033",
+    "label": "DISNEY COMPLETA PREMIUM +ESPN · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p034",
+    "label": "DISNEY COMPLETA PREMIUM SIN ESPN · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p035",
+    "label": "DISNEY COMPLETA SIN ANUNCIOS · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p036",
+    "label": "DISNEY PANTALLA CON ANUNCIOS · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p037",
+    "label": "DISNEY PANTALLA PREMIUM +ESPN · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p038",
+    "label": "DISNEY PANTALLA PREMIUM SIN ESPN · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p039",
+    "label": "DISNEY PANTALLA SIN ANUNCIOS · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p040",
+    "label": "DRAMABOX APK · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p041",
+    "label": "DRAMABOX APK · 90 días",
+    "duration": "90 días",
+    "software": false
+  },
+  {
+    "id": "p042",
+    "label": "DRAMABOX APK · 180 días",
+    "duration": "180 días",
+    "software": false
+  },
+  {
+    "id": "p043",
+    "label": "DRAMABOX APK · 365 días",
+    "duration": "365 días",
+    "software": false
+  },
+  {
+    "id": "p044",
+    "label": "DUOLINGO SUPER · 25 días",
+    "duration": "25 días",
+    "software": true
+  },
+  {
+    "id": "p045",
+    "label": "GAMEPASS ULTIMATE · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p046",
+    "label": "GAMEPASS ULTIMATE · 60 días",
+    "duration": "60 días",
+    "software": false
+  },
+  {
+    "id": "p047",
+    "label": "GAMEPASS ULTIMATE · 120 días",
+    "duration": "120 días",
+    "software": false
+  },
+  {
+    "id": "p048",
+    "label": "GAMEPASS ULTIMATE · 180 días",
+    "duration": "180 días",
+    "software": false
+  },
+  {
+    "id": "p049",
+    "label": "GAMEPASS ULTIMATE · 365 días",
+    "duration": "365 días",
+    "software": false
+  },
+  {
+    "id": "p050",
+    "label": "GEMINI · 30 días",
+    "duration": "30 días",
+    "software": true
+  },
+  {
+    "id": "p051",
+    "label": "GEMINI · 60 días",
+    "duration": "60 días",
+    "software": true
+  },
+  {
+    "id": "p052",
+    "label": "GEMINI · 90 días",
+    "duration": "90 días",
+    "software": true
+  },
+  {
+    "id": "p053",
+    "label": "GEMINI · 180 días",
+    "duration": "180 días",
+    "software": true
+  },
+  {
+    "id": "p054",
+    "label": "GEMINI · 365 días",
+    "duration": "365 días",
+    "software": true
+  },
+  {
+    "id": "p055",
+    "label": "MAX COMPLETA CON ANUNCIOS · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p056",
+    "label": "MAX COMPLETA PLATINO · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p057",
+    "label": "MAX COMPLETA SIN ANUNCIOS · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p058",
+    "label": "MAX PANTALLA CON ANUNCIOS · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p059",
+    "label": "MAX PANTALLA PLATINO · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p060",
+    "label": "MAX PANTALLA SIN ANUNCIOS · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p061",
+    "label": "MCAFEE ANTIVIRUS · 365 días",
+    "duration": "365 días",
+    "software": true
+  },
+  {
+    "id": "p062",
+    "label": "NETFLIX · 28 días",
+    "duration": "28 días",
+    "software": false
+  },
+  {
+    "id": "p063",
+    "label": "NORDVPN · 30 días",
+    "duration": "30 días",
+    "software": true
+  },
+  {
+    "id": "p064",
+    "label": "OFFICE 2021 VITALICIA · 365 días",
+    "duration": "365 días",
+    "software": true
+  },
+  {
+    "id": "p065",
+    "label": "OFFICE 365 CORREO GENERICO · 365 días",
+    "duration": "365 días",
+    "software": true
+  },
+  {
+    "id": "p066",
+    "label": "PAQUETE FULL AUTODESK · 365 días",
+    "duration": "365 días",
+    "software": true
+  },
+  {
+    "id": "p067",
+    "label": "PARAMOUNT COMPLETA PLAN PREMIUM · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p068",
+    "label": "PARAMOUNT PANTALLA PLAN PREMIUM · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p069",
+    "label": "PLAYSTATION PASS DELUXE · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p070",
+    "label": "PLAYSTATION PASS DELUXE · 90 días",
+    "duration": "90 días",
+    "software": false
+  },
+  {
+    "id": "p071",
+    "label": "PLAYSTATION PASS DELUXE · 365 días",
+    "duration": "365 días",
+    "software": false
+  },
+  {
+    "id": "p072",
+    "label": "PLAYSTATION PASS ESSENCIAL · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p073",
+    "label": "PLAYSTATION PASS ESSENCIAL · 90 días",
+    "duration": "90 días",
+    "software": false
+  },
+  {
+    "id": "p074",
+    "label": "PLAYSTATION PASS ESSENCIAL · 365 días",
+    "duration": "365 días",
+    "software": false
+  },
+  {
+    "id": "p075",
+    "label": "PLAYSTATION PASS EXTRA · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p076",
+    "label": "PLAYSTATION PASS EXTRA · 90 días",
+    "duration": "90 días",
+    "software": false
+  },
+  {
+    "id": "p077",
+    "label": "PLAYSTATION PASS EXTRA · 365 días",
+    "duration": "365 días",
+    "software": false
+  },
+  {
+    "id": "p078",
+    "label": "SPOTIFY PREMIUM · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p079",
+    "label": "SPOTIFY PREMIUM · 90 días",
+    "duration": "90 días",
+    "software": false
+  },
+  {
+    "id": "p080",
+    "label": "SPOTIFY PREMIUM · 365 días",
+    "duration": "365 días",
+    "software": false
+  },
+  {
+    "id": "p081",
+    "label": "SPOTIFY APK · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p082",
+    "label": "SPOTIFY APK · 30 días · Variante 2",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p083",
+    "label": "SPOTIFY APK · 90 días",
+    "duration": "90 días",
+    "software": false
+  },
+  {
+    "id": "p084",
+    "label": "SPOTIFY APK · 180 días",
+    "duration": "180 días",
+    "software": false
+  },
+  {
+    "id": "p085",
+    "label": "SPOTIFY APK · 365 días",
+    "duration": "365 días",
+    "software": false
+  },
+  {
+    "id": "p086",
+    "label": "VIKI RAKUTEN PANTALLA · 27 días",
+    "duration": "27 días",
+    "software": false
+  },
+  {
+    "id": "p087",
+    "label": "UNIVERSAL COMPLETA · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p088",
+    "label": "UNIVERSAL COMPLETA · 30 días · Variante 2",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p089",
+    "label": "VIX PREMIUM COMPLETA · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p090",
+    "label": "VIX PREMIUM PANTALLA · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p091",
+    "label": "VPN HMA · 30 días",
+    "duration": "30 días",
+    "software": true
+  },
+  {
+    "id": "p092",
+    "label": "VPN SURFSHARK · 30 días",
+    "duration": "30 días",
+    "software": true
+  },
+  {
+    "id": "p093",
+    "label": "WINDOWS 10/11 LICENCIA · 365 días",
+    "duration": "365 días",
+    "software": true
+  },
+  {
+    "id": "p094",
+    "label": "YOUTUBE APK · 30 días",
+    "duration": "30 días",
+    "software": false
+  },
+  {
+    "id": "p095",
+    "label": "YOUTUBE APK · 90 días",
+    "duration": "90 días",
+    "software": false
+  },
+  {
+    "id": "p096",
+    "label": "YOUTUBE APK · 180 días",
+    "duration": "180 días",
+    "software": false
+  },
+  {
+    "id": "p097",
+    "label": "YOUTUBE APK · 365 días",
+    "duration": "365 días",
+    "software": false
+  }
+];
+        let storeItems = referred ? [] : CATALOG_ITEMS;
+        const byId = id => document.getElementById(id);
+        let services;
+        function refServices() {
+          if (!REF_FIREBASE_CONFIG) throw new Error('El propietario debe conectar Firebase para activar el portal.');
+          if (!services) {
+            const app = initializeApp(REF_FIREBASE_CONFIG, 'eaglex-referidos');
+            services = { auth: getAuth(app), db: getFirestore(app) };
+            onAuthStateChanged(services.auth, user => {
+              if (dashboard && dashboard.uid !== user?.uid) showAccess();
+            });
+          }
+          return services;
+        }
+        const validSlug = slug => typeof slug === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) && slug.length <= 40;
+        const validPrice = cents => Number.isSafeInteger(cents) && cents > 0 && cents <= 99999999;
+        const slugEmail = slug => slug + '@usuarios.eaglex.invalid';
+        const storeDoc = slug => doc(refServices().db, 'stores', slug);
+        function setRefMessage(text) { byId('refStatus').textContent = text; }
+        function displayError(error) {
+          const messages = {
+            'auth/email-already-in-use': 'El usuario ya existe. Inicia sesión con tu contraseña.',
+            'auth/invalid-credential': 'Revisa tu usuario y contraseña.',
+            'auth/invalid-login-credentials': 'Revisa tu usuario y contraseña.',
+            'auth/weak-password': 'Elige una contraseña más segura.',
+            'permission-denied': 'El proyecto rechazó el acceso. Revisa las reglas del portal.',
+          };
+          return messages[error.code] || (error.code ? 'No se pudo completar la operación (' + error.code + ').' : error.message);
+        }
+        let joining = false;
+        function accessMode(create) {
+          joining = create;
+          for (const field of ['refName', 'refPhone']) {
+            byId(field + 'Wrap').hidden = !create;
+            byId(field).disabled = !create;
+            byId(field).required = create;
+          }
+          byId('refPassword').autocomplete = create ? 'new-password' : 'current-password';
+          byId('refSubmit').textContent = create ? 'Crear cuenta de referido' : 'Iniciar sesión';
+          byId('refLoginTab').setAttribute('aria-pressed', String(!create));
+          byId('refJoinTab').setAttribute('aria-pressed', String(create));
+        }
+        byId('refLoginTab').onclick = () => accessMode(false);
+        byId('refJoinTab').onclick = () => accessMode(true);
+        accessMode(false);
+        let dashboard = null;
+        function showAccess() {
+          dashboard = null;
+          byId('refDash').hidden = true;
+          byId('refRows').replaceChildren();
+          byId('refAccess').hidden = false;
+        }
+        function backupKey(uid) { return 'eaglex.ref.prices.v1.' + uid; }
+        async function openDashboard(user) {
+          const slug = user.email.split('@')[0];
+          const { db, auth } = refServices();
+          const [shop, tariff] = await Promise.all([
+            getDoc(storeDoc(slug)), getDoc(doc(db, 'wholesale', 'current'))
+          ]);
+          if (auth.currentUser?.uid !== user.uid) return;
+          if (!shop.exists()) {
+            accessMode(true);
+            byId('refSlug').value = slug;
+            throw new Error('Completa el nombre y WhatsApp para terminar de crear tu tienda.');
+          }
+          if (!tariff.exists()) throw new Error('Falta cargar la tarifa mayorista en Firebase.');
+          const data = shop.data();
+          const costs = tariff.data().costs;
+          const prices = data.prices;
+          dashboard = { uid: user.uid, slug, costs };
+          const link = new URL(location.href);
+          link.search = ''; link.hash = ''; link.searchParams.set('ref', slug);
+          byId('refLink').value = byId('refPreview').href = link.href;
+          byId('refWelcome').textContent = 'Bienvenido, ' + data.name;
+          byId('refRows').innerHTML = refVariants.map(({id, label}) => {
+            const price = validPrice(prices[id]) ? (prices[id] / 100).toFixed(2) : '';
+            const cost = costs[id];
+            return `<div class="ref-row"><strong>${escapeHtml(label)}</strong><span>Costo <b>${Number.isInteger(cost) ? cartMoney(cost) : 'Por confirmar'}</b></span><label>Precio de venta<input aria-label="Precio de venta de ${escapeHtml(label)}" type="number" data-sku="${id}" min="0.01" max="999999.99" step="0.01" value="${price}"></label><span>Ganancia <output></output></span></div>`;
+          }).join('');
+          byId('refRows').querySelectorAll('input').forEach(updateProfit);
+          byId('refDash').hidden = false;
+          byId('refAccess').hidden = true;
+          setRefMessage('');
+        }
+        function updateProfit(input) {
+          const cost = dashboard.costs[input.dataset.sku];
+          input.closest('.ref-row').querySelector('output').textContent =
+            Number.isInteger(cost) && input.value && input.validity.valid ? cartMoney(Math.round(input.valueAsNumber * 100) - cost) : '—';
+        }
+        byId('refRows').oninput = e => updateProfit(e.target);
+        byId('refForm').onsubmit = async e => {
+          e.preventDefault();
+          const slug = byId('refSlug').value;
+          const email = slugEmail(slug);
+          const pass = byId('refPassword').value;
+          const create = joining;
+          const submit = byId('refSubmit');
+          submit.disabled = true;
+          try {
+            const {auth} = refServices();
+            let user;
+            if (create) {
+              try { user = (await createUserWithEmailAndPassword(auth, email, pass)).user; }
+              catch (error) {
+                if (error.code !== 'auth/email-already-in-use') throw error;
+                user = (await signInWithEmailAndPassword(auth, email, pass)).user;
+              }
+              const record = storeDoc(slug);
+              if (!(await getDoc(record)).exists()) {
+                await setDoc(record, {uid:user.uid, name:byId('refName').value.trim(), phone:byId('refPhone').value, prices:{}});
+              }
+            } else user = (await signInWithEmailAndPassword(auth, email, pass)).user;
+            byId('refPassword').value = '';
+            await openDashboard(user);
+          } catch (error) { setRefMessage(displayError(error)); }
+          finally { submit.disabled = false; }
+        };
+        byId('refPrices').onsubmit = async e => {
+          e.preventDefault();
+          const session = dashboard;
+          if (!session || refServices().auth.currentUser?.uid !== session.uid) return;
+          const prices = {};
+          byId('refRows').querySelectorAll('input').forEach(input => {
+            if (input.value) prices[input.dataset.sku] = Math.round(input.valueAsNumber * 100);
+          });
+          const button = e.target.querySelector('button');
+          button.disabled = true;
+          try {
+            await updateDoc(storeDoc(session.slug), {prices});
+            try { localStorage.setItem(backupKey(session.uid), JSON.stringify(prices)); }
+            catch { setRefMessage('Precios publicados. El navegador no permitió guardar el respaldo local.'); return; }
+            setRefMessage('Precios publicados y respaldados en este navegador.');
+          } catch (error) { setRefMessage(displayError(error)); }
+          finally { button.disabled = false; }
+        };
+        byId('refExit').onclick = async () => {
+          try { await signOut(refServices().auth); showAccess(); accessMode(false); setRefMessage('Sesión cerrada.'); }
+          catch (error) { setRefMessage(displayError(error)); }
+        };
+        byId('refCopy').onclick = async () => {
+          try { await navigator.clipboard.writeText(byId('refLink').value); setRefMessage('Enlace copiado.'); }
+          catch { byId('refLink').select(); setRefMessage('Copia el enlace seleccionado.'); }
+        };
+        async function resumeReferral() {
+          try {
+            const {auth} = refServices();
+            await auth.authStateReady();
+            if (auth.currentUser) await openDashboard(auth.currentUser);
+          } catch (error) { setRefMessage(displayError(error)); }
+        }
+        async function loadReferralStore() {
+          const banner = byId('refStoreStatus');
+          banner.hidden = false;
+          banner.textContent = 'Cargando tienda…';
+          try {
+            if (!validSlug(refId)) throw new Error('Enlace de tienda inválido.');
+            const snapshot = await getDocFromServer(storeDoc(refId));
+            if (!snapshot.exists()) throw new Error('Tienda no encontrada.');
+            const shop = snapshot.data();
+            if (!/^[1-9][0-9]{7,14}$/.test(shop.phone)) throw new Error('WhatsApp de tienda inválido.');
+            cartWhatsAppPhone = shop.phone;
+            storeItems = refVariants.filter(v => validPrice(shop.prices[v.id])).map(v => ({
+              ...CATALOG_ITEMS[v.software ? 9 : 0], name:v.label, detail:v.duration,
+              category:v.software ? 'software' : 'streaming', tag:v.software ? 'Software' : 'Digital',
+              svg:'', price:'$' + (shop.prices[v.id] / 100).toFixed(2)
+            }));
+            storeItems.forEach(item => cartProducts.set(item.name, Math.round(Number(item.price.slice(1))*100)));
+            restoreCart().forEach((qty,key) => cart.set(key,qty));
+            banner.textContent = shop.name + (storeItems.length ? '' : ' · Aún no hay precios publicados.');
+          } catch (error) { banner.textContent = displayError(error); }
+          renderCatalogView(); renderCart();
+        }
+
         // Carrito de streaming. Los importes se calculan en centavos enteros.
         // Para usar un número distinto del contacto general, sustituye la línea
         // siguiente por: const cartWhatsAppPhone = '5210000000000';
-        const cartWhatsAppPhone = CONTACT.whatsappPhone;
+        let cartWhatsAppPhone = referred ? null : CONTACT.whatsappPhone;
         const cartProducts = new Map(
-          CATALOG_ITEMS.filter((item) => item.category === 'streaming').map((item) => [
+          storeItems.filter((item) => item.category === 'streaming').map((item) => [
             item.name,
             Math.round(Number(item.price.slice(1)) * 100),
           ])
         );
-        const cart = new Map();
+        // Solo guardamos cantidades. El precio y el descuento se recalculan con el catálogo vigente.
+        const cartStorageKey = 'eaglex.streaming.cart.v1' + (referred ? '.' + encodeURIComponent(refId) : '');
+        function restoreCart() {
+          const items = new Map();
+          try {
+            const saved = JSON.parse(localStorage.getItem(cartStorageKey));
+            if (Array.isArray(saved)) {
+              for (const entry of saved) {
+                if (!Array.isArray(entry)) continue;
+                const [name, quantity] = entry;
+                if (cartProducts.has(name) && Number.isSafeInteger(quantity) && quantity > 0 && quantity <= 1000000) {
+                  items.set(name, quantity);
+                }
+              }
+            }
+          } catch { /* Algunos navegadores restringen el almacenamiento. */ }
+          return items;
+        }
+        const cart = restoreCart();
+        function saveCart() {
+          try {
+            if (cart.size) localStorage.setItem(cartStorageKey, JSON.stringify([...cart]));
+            else localStorage.removeItem(cartStorageKey);
+          } catch { /* El carrito sigue disponible durante la visita. */ }
+        }
         const cartDialog = document.getElementById('streamCart');
         const cartList = document.getElementById('cartList');
         const cartCheckout = document.getElementById('cartCheckout');
@@ -2523,6 +3388,7 @@
           if (!button) return;
           const name = button.dataset.cartAdd;
           cart.set(name, (cart.get(name) || 0) + 1);
+          saveCart();
           renderCart();
           showToast(name + ' se agregó al carrito');
         });
@@ -2537,6 +3403,7 @@
           } else {
             cart.set(name, quantity + (action === 'plus' ? 1 : -1));
           }
+          saveCart();
           renderCart();
 
           // Restaura el foco después de actualizar la lista de productos.
@@ -2567,14 +3434,14 @@
           const q = activeSearchTerm.trim().toLowerCase();
           const showMain = activeCatFilter !== 'ondemand';
           const filteredMain = showMain
-            ? CATALOG_ITEMS.filter((item) => {
+            ? storeItems.filter((item) => {
                 const matchCat = activeCatFilter === 'all' || item.category === activeCatFilter;
                 const matchQ = !q || item.name.toLowerCase().includes(q) || item.detail.toLowerCase().includes(q) || item.tag.toLowerCase().includes(q);
                 return matchCat && matchQ;
               })
             : [];
 
-          const showChips = activeCatFilter === 'all' || activeCatFilter === 'ondemand' || q.length > 0;
+          const showChips = !referred && (activeCatFilter === 'all' || activeCatFilter === 'ondemand' || q.length > 0);
           const filteredChips = showChips
             ? ON_DEMAND_ITEMS.filter((c) => !q || c.name.toLowerCase().includes(q))
             : [];
@@ -2605,7 +3472,7 @@
                       </div>
                     </div>
 
-                    ${item.category === "streaming" ? `
+                    ${(referred || item.category === "streaming") ? `
                       <button type="button" data-cart-add="${escapeHtml(item.name)}" class="btn-shimmer relative z-10 mt-5 w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-neonGreen to-emerald-400 text-voidBg font-display font-bold text-sm sm:text-base shadow-neon-green hover:brightness-110 active:scale-95 transition-all">
                         Agregar al carrito
                       </button>
@@ -2658,7 +3525,7 @@
           }
 
           if (catalogEmptyState) {
-            const empty = filteredMain.length === 0 && filteredChips.length === 0;
+            const empty = (!referred || storeItems.length > 0) && filteredMain.length === 0 && filteredChips.length === 0;
             catalogEmptyState.classList.toggle('hidden', !empty);
           }
         }
@@ -3633,7 +4500,12 @@
         renderCart();
         updateCatalogFiltersUI();
         renderCatalogView();
-        setView('home');
+        setView(referred ? 'catalog' : 'home');
+        if (referred) {
+          document.querySelector('[data-cat-filter="ondemand"]').hidden = true;
+          byId('emptySearchWaBtn').hidden = true;
+          loadReferralStore();
+        }
         bindInteractiveSpotlights(document);
         initScrollAnimations();
         initCyberCanvas();
