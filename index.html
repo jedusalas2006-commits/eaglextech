@@ -2509,7 +2509,15 @@
         const catFilterBtns = document.querySelectorAll('.cat-filter-btn');
 
         // Configuración pública de la app web de Firebase del portal (proyecto separado).
-        const REF_FIREBASE_CONFIG = null;
+        const REF_FIREBASE_CONFIG = {
+          apiKey: "AIzaSyCvRzaVL5_hHf4jvCUNqYk7deOAhkvb-sc",
+          authDomain: "eaglextech-referidos.firebaseapp.com",
+          projectId: "eaglextech-referidos",
+          storageBucket: "eaglextech-referidos.firebasestorage.app",
+          messagingSenderId: "417506877522",
+          appId: "1:417506877522:web:bb7f58646afd1fec5dff8b",
+          measurementId: "G-4HQS6SLNZH"
+        };
         const refId = new URLSearchParams(location.search).get('ref');
         const referred = refId !== null;
         const refVariants = [
